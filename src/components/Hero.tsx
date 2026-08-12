@@ -149,8 +149,8 @@ export default function Hero() {
             Ofrecemos soluciones avanzadas de ingeniería civil e infraestructura que perduran a lo largo de las generaciones, impulsando el progreso de manera sostenible, eficiente y segura.
           </p>
           <div className={styles.actions} ref={actionsRef}>
-            <a href="#portfolio" className={styles.btnPrimary}>
-              Nuestros Proyectos <ArrowRight size={18} />
+            <a href="#valores" className={styles.btnPrimary}>
+              Nuestros Valores <ArrowRight size={18} />
             </a>
             <a href="#about" className={styles.btnSecondary}>
               Nuestra Historia

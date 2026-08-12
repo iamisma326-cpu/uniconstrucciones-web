@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, MapPin, Calendar, ArrowRight, MousePointerClick } from 'lucide-react';
+import { X, ShieldCheck, BadgeCheck, ArrowRight, MousePointerClick } from 'lucide-react';
 import ScrollFloat from './animations/ScrollFloat';
 import CircularGallery from './animations/CircularGallery';
 import styles from '../styles/Portfolio.module.css';
@@ -10,7 +10,7 @@ interface Spec {
   value: string;
 }
 
-interface Project {
+interface Value {
   title: string;
   short: string;
   category: string;
@@ -19,17 +19,17 @@ interface Project {
   image: string;
   gallery: string[];
   specs: Spec[];
-  location: string;
-  year: string;
+  scope: string;
+  commitment: string;
 }
 
-const projectsData: Project[] = [
+const valuesData: Value[] = [
   {
-    title: "Viaducto Bicentenario",
-    short: "Viaducto Bicentenario",
-    category: "Infraestructura Vial",
-    desc: "Diseño geométrico y cálculo estructural de un viaducto elevado de 1.2 km de longitud con aislamiento sísmico elastomérico de última tecnología.",
-    longDesc: "Este viaducto de vanguardia representa uno de los hitos de infraestructura vial más complejos de Lima Este. Diseñado para soportar sismos de gran magnitud gracias a sus aisladores elastoméricos HDRB, la estructura conecta flujos vehiculares críticos entre San Juan de Lurigancho y el centro de la ciudad, optimizando la movilidad urbana. Se emplearon vigas cajón pretensadas de concreto de alta resistencia y un sistema de monitoreo estructural en tiempo real con sensores de fibra óptica.",
+    title: "Integridad",
+    short: "Integridad",
+    category: "Ética",
+    desc: "Hacemos lo correcto aunque nadie nos observe: honestidad total en presupuestos, materiales y entregables.",
+    longDesc: "La integridad es el cimiento de nuestra reputación. Cada presupuesto refleja costos reales, cada material es el que se contrata y cada informe muestra el estado verdadero de la obra. No aceptamos atajos que comprometan la calidad ni prácticas que vulneren la confianza de nuestros clientes y colaboradores.",
     image: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&q=80&w=800",
     gallery: [
       "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&q=80&w=800",
@@ -37,21 +37,21 @@ const projectsData: Project[] = [
       "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=800"
     ],
     specs: [
-      { label: "Cliente", value: "Ministerio de Obras Públicas" },
-      { label: "Longitud", value: "1,200 metros lineales" },
-      { label: "Tecnología Sísmica", value: "Aisladores elastoméricos HDRB" },
-      { label: "Concreto", value: "Resistencia f'c = 450 kg/cm²" },
-      { label: "Presupuesto", value: "S/ 156 millones" }
+      { label: "Presupuestos", value: "Costos reales y detallados" },
+      { label: "Materiales", value: "Certificados y verificados" },
+      { label: "Informes", value: "Avances veraces y oportunos" },
+      { label: "Confidencialidad", value: "Respeto absoluto de la información" },
+      { label: "Política", value: "Tolerancia cero a la corrupción" }
     ],
-    location: "San Juan de Lurigancho, Lima",
-    year: "2025"
+    scope: "Toda la organización",
+    commitment: "Innegociable"
   },
   {
-    title: "Torre Residencial Altus",
-    short: "Torre Altus",
-    category: "Edificación Sostenible",
-    desc: "Complejo habitacional inteligente de 32 plantas certificado LEED Gold, optimizando un 45% el consumo de energía e integrando captación pluvial.",
-    longDesc: "Ubicada en el centro financiero de San Isidro, Lima, la Torre Altus redefine la construcción vertical ecológica en el Perú. Cuenta con una fachada ventilada termoclimática, vidrios dobles de baja emisividad (Low-E) y paneles fotovoltaicos en azotea que alimentan las áreas comunes. El agua gris es tratada in-situ para el riego de muros verdes verticales que reducen el efecto de isla de calor, logrando la certificación LEED Gold del USGBC.",
+    title: "Ética Profesional",
+    short: "Ética",
+    category: "Ética",
+    desc: "Nos regimos por el código de ética del ingeniero: responsabilidad técnica, imparcialidad y cumplimiento normativo.",
+    longDesc: "Nuestros ingenieros colegiados (CIP) ejercen bajo un estricto código de ética profesional. Rechazamos cualquier acto de soborno, conflicto de interés o favoritismo. Cumplimos la normativa vigente —RNE, normas E.030 sismorresistentes y la Ley de Contrataciones del Estado— y auditamos nuestros procesos para garantizar decisiones imparciales.",
     image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800",
     gallery: [
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800",
@@ -59,21 +59,21 @@ const projectsData: Project[] = [
       "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&q=80&w=800"
     ],
     specs: [
-      { label: "Cliente", value: "Inmobiliaria Altamar S.A." },
-      { label: "Altura", value: "115 metros (32 pisos)" },
-      { label: "Certificación", value: "LEED Gold USGBC" },
-      { label: "Área Construida", value: "48,500 m²" },
-      { label: "Ahorro Energético", value: "45% anual verificado" }
+      { label: "Colegiación", value: "Ingenieros CIP en plana mayor" },
+      { label: "Sobornos", value: "Tolerancia cero en cualquier nivel" },
+      { label: "Conflictos", value: "Declarados y gestionados" },
+      { label: "Normativa", value: "RNE y E.030 al día" },
+      { label: "Auditorías", value: "Procesos auditables" }
     ],
-    location: "San Isidro, Lima",
-    year: "2026"
+    scope: "En cada decisión",
+    commitment: "Permanente"
   },
   {
-    title: "Central Hidroeléctrica EcoFlow",
-    short: "Central EcoFlow",
-    category: "Hidráulica y Ambiental",
-    desc: "Presa de gravedad y sistema de conducción fluvial con 12 km de canalizaciones optimizadas mediante modelado CFD para generación limpia.",
-    longDesc: "Una obra maestra de ingeniería hidráulica en la cuenca del río Santa Eulalia que minimiza la afectación biológica local. Comprende una presa de gravedad de concreto compactado con rodillo (CCR) de 45 metros de altura y un túnel de aducción subterráneo. El diseño hidráulico fue validado mediante simulaciones tridimensionales de dinámica de fluidos computacional (CFD) para evitar zonas de erosión excesiva y maximizar la eficiencia del vertedero en época de lluvias.",
+    title: "Transparencia",
+    short: "Transparencia",
+    category: "Ética",
+    desc: "Información clara y acceso real a los avances: lo que ves en nuestros reportes es lo que ocurre en obra.",
+    longDesc: "Creamos relaciones de largo plazo basadas en la transparencia. Compartimos paneles de avance, fotografías de obra y bitácoras digitales con nuestros clientes. Ante un imprevisto, lo comunicamos con honestidad y propuestas de solución inmediatas, nunca ocultando información para evitar una conversación difícil.",
     image: "https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&fit=crop&q=80&w=800",
     gallery: [
       "https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&fit=crop&q=80&w=800",
@@ -81,21 +81,21 @@ const projectsData: Project[] = [
       "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&q=80&w=800"
     ],
     specs: [
-      { label: "Cliente", value: "Consorcio Energético EcoFlow" },
-      { label: "Capacidad", value: "45 MW de energía renovable" },
-      { label: "Tipo de Presa", value: "Gravedad en concreto CCR" },
-      { label: "Modelado", value: "CFD ANSYS Fluent" },
-      { label: "Impacto", value: "Energía para 80,000 hogares" }
+      { label: "Reportes", value: "Avances fotográficos semanales" },
+      { label: "Bitácoras", value: "Registros digitales de obra" },
+      { label: "Imprevistos", value: "Comunicación inmediata y honesta" },
+      { label: "Costos", value: "Estados de cuenta detallados" },
+      { label: "Acceso", value: "Información disponible a demanda" }
     ],
-    location: "Huarochirí, Lima",
-    year: "2024"
+    scope: "Con clientes y socios",
+    commitment: "Abierta"
   },
   {
-    title: "Domus Arenas",
-    short: "Domus Arenas",
-    category: "Diseño de Estructuras",
-    desc: "Techo tridimensional autoportante de acero estructural de alta resistencia cubriendo una luz libre de 85 metros sin soportes intermedios.",
-    longDesc: "El centro deportivo y multiusos Domus Arenas, frente a la Costa Verde, destaca por su cubierta tridimensional de acero galvanizado con nudos de conexión esférica. La ingeniería estructural requirió análisis no lineales de grandes deformaciones y pandeo dinámico para garantizar la estabilidad frente a vientos huracanados y sismos. La cubierta cuenta con un revestimiento de paneles de policarbonato alveolar con protección UV para iluminación cenital natural.",
+    title: "Profesionalismo",
+    short: "Profesionalismo",
+    category: "Excelencia",
+    desc: "Rigor técnico, planificación rigurosa y ejecución impecable en cada fase del proyecto.",
+    longDesc: "El profesionalismo se refleja en los detalles: planos precisos, programaciones realistas y cuadrillas capacitadas. Nuestros equipos trabajan bajo metodologías de gestión de proyectos (PMI) y supervisión permanente, cumpliendo plazos, presupuestos y especificaciones con una actitud de mejora continua.",
     image: "https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&q=80&w=800",
     gallery: [
       "https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&q=80&w=800",
@@ -103,21 +103,21 @@ const projectsData: Project[] = [
       "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800"
     ],
     specs: [
-      { label: "Cliente", value: "Patronato Deportivo Nacional" },
-      { label: "Luz Libre", value: "85 metros sin apoyos" },
-      { label: "Estructura", value: "Celosía espacial tridimensional" },
-      { label: "Peso de Acero", value: "320 toneladas de alta resistencia" },
-      { label: "Capacidad", value: "12,000 espectadores" }
+      { label: "Metodología", value: "Gestión de proyectos PMI" },
+      { label: "Supervisión", value: "Ingenieros residentes en obra" },
+      { label: "Programación", value: "Cronogramas realistas y medibles" },
+      { label: "Documentación", value: "Planos y memorias completas" },
+      { label: "Capacitación", value: "Equipos certificados" }
     ],
-    location: "San Miguel, Lima",
-    year: "2025"
+    scope: "En cada proyecto",
+    commitment: "Exigente"
   },
   {
-    title: "Intercambio Vial Javier Prado",
-    short: "Intercambio J. Prado",
-    category: "Infraestructura Vial",
-    desc: "Viaducto elevado de 4 niveles en la intersección de mayor tráfico de Lima, con 8.4 km de rampas que descongestionan la avenida más transitada del país.",
-    longDesc: "El intercambio vial más ambicioso de la capital: un sistema de 4 niveles con viaductos de acero y concreto que permite flujos continuos en las 16 direcciones de la intersección Javier Prado – La Marina. La obra incluyó la reubicación de redes de agua y desagüe de Sedapal, el reforzamiento del suelo con pilotes de 30 metros y un sistema de iluminación LED inteligente que reduce el consumo en 60%. El tráfico de la zona se redujo en 45%.",
+    title: "Calidad sin Concesiones",
+    short: "Calidad",
+    category: "Excelencia",
+    desc: "Estándares de calidad verificables en cada partida: concreto ensayado, soldaduras inspeccionadas y acabados impecables.",
+    longDesc: "La calidad no se improvisa: se planifica y se mide. Aplicamos control de calidad en cada etapa —ensayos de materiales, pruebas de concreto, inspecciones de soldadura y verificaciones dimensionales— bajo los estándares del RNE e ISO 9001. Ninguna urgencia justifica bajar el nivel de lo que entregamos.",
     image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&q=80&w=800",
     gallery: [
       "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&q=80&w=800",
@@ -125,21 +125,21 @@ const projectsData: Project[] = [
       "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=800"
     ],
     specs: [
-      { label: "Cliente", value: "Municipalidad Metropolitana de Lima" },
-      { label: "Rampas", value: "8.4 km de viaductos" },
-      { label: "Niveles", value: "4 niveles de circulación" },
-      { label: "Cimentación", value: "Pilotes de 30 m de profundidad" },
-      { label: "Reducción de Tráfico", value: "45% en hora punta" }
+      { label: "Concreto", value: "Ensayos de rotura certificados" },
+      { label: "Acero", value: "Tracción y doblado verificados" },
+      { label: "Inspección", value: "Control en cada partida" },
+      { label: "ISO 9001", value: "Sistema de gestión de calidad" },
+      { label: "Entregables", value: "Acabados inspeccionados" }
     ],
-    location: "Jesús María, Lima",
-    year: "2024"
+    scope: "Cada partida de obra",
+    commitment: "No negociable"
   },
   {
-    title: "Hospital de Emergencias SJL",
-    short: "Hospital SJL",
-    category: "Salud y Hospitalaria",
-    desc: "Hospital de alta complejidad con 350 camas, diseño sismo-resistente con aislamiento de base y sistema de gases medicinales integral.",
-    longDesc: "Una respuesta concreta a la demanda sanitaria de uno de los distritos más poblados del Perú. El hospital cuenta con 350 camas, 12 quirófanos de alta tecnología y un servicio de emergencia de 90 estaciones con ingreso exclusivo para ambulancias. El edificio usa aislamiento sísmico de base — 180 aisladores elastoméricos — que lo mantiene operativo incluso tras un sismo de gran magnitud, siguiendo la norma técnica E.030 del RNE.",
+    title: "Innovación",
+    short: "Innovación",
+    category: "Excelencia",
+    desc: "Adoptamos BIM, modelado 3D y tecnologías digitales para anticipar problemas y construir con mayor precisión.",
+    longDesc: "La innovación nos permite entregar más valor en menos tiempo. Trabajamos con metodología BIM para detectar interferencias antes de construir, usamos drones para el monitoreo de avance y aplicamos prefabricación inteligente que reduce plazos y desperdicios en obra.",
     image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800",
     gallery: [
       "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800",
@@ -147,21 +147,21 @@ const projectsData: Project[] = [
       "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800"
     ],
     specs: [
-      { label: "Cliente", value: "MINSA – Dirección Regional" },
-      { label: "Camas", value: "350 camas de hospitalización" },
-      { label: "Quirófanos", value: "12 salas de alta tecnología" },
-      { label: "Aislamiento Sísmico", value: "180 aisladores de base" },
-      { label: "Área Construida", value: "38,000 m²" }
+      { label: "BIM", value: "Modelado colaborativo 5D" },
+      { label: "Drones", value: "Monitoreo de avance aéreo" },
+      { label: "Prefabricación", value: "Elementos de alta precisión" },
+      { label: "Software", value: "ETABS, Revit, Civil 3D" },
+      { label: "I+D", value: "Mejora continua de procesos" }
     ],
-    location: "San Juan de Lurigancho, Lima",
-    year: "2026"
+    scope: "En toda la cadena de valor",
+    commitment: "Constante"
   },
   {
-    title: "Parque Industrial del Callao",
-    short: "Parque Callao",
-    category: "Edificaciones Industriales",
-    desc: "Plataforma logística de 120,000 m² con 12 naves industriales, patio de contenedores y conexión directa al puerto del Callao.",
-    longDesc: "El mayor parque industrial privado del Callao, diseñado para potenciar la cadena logística del principal puerto del Perú. Comprende 12 naves industriales de gran altura con losas de alta resistencia para racks pesados, 40 muelles de carga nivelados automáticamente y un patio de maniobras para 200 camiones. Incluye una subestación eléctrica propia de 10 MW, sistema contra incendios con tanques de 500,000 litros y certificación en construcción industrial pesada.",
+    title: "Seguridad Primero",
+    short: "Seguridad",
+    category: "Responsabilidad",
+    desc: "Ninguna obra, plazo ni presupuesto justifica arriesgar una vida: la seguridad es nuestra primera prioridad.",
+    longDesc: "La seguridad y salud en el trabajo son innegociables. Aplicamos la Ley 29783 con planes de prevención, equipos de protección certificados, capacitaciones semanales y supervisiones de seguridad en cada frente. Nuestro objetivo es que cada trabajador regrese a casa sano todos los días.",
     image: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&q=80&w=800",
     gallery: [
       "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&q=80&w=800",
@@ -169,21 +169,21 @@ const projectsData: Project[] = [
       "https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&q=80&w=800"
     ],
     specs: [
-      { label: "Cliente", value: "Grupo Logístico Portuario S.A." },
-      { label: "Naves Industriales", value: "12 naves de gran altura" },
-      { label: "Área Total", value: "120,000 m²" },
-      { label: "Muelles de Carga", value: "40 muelles niveladores" },
-      { label: "Subestación", value: "10 MW de potencia propia" }
+      { label: "Ley 29783", value: "Plan de seguridad cumplido" },
+      { label: "EPP", value: "Equipos certificados y obligatorios" },
+      { label: "Capacitación", value: "Charlas y simulacros semanales" },
+      { label: "Supervisión", value: "Prevencionistas en obra" },
+      { label: "Meta", value: "Cero accidentes incapacitantes" }
     ],
-    location: "Callao, Lima",
-    year: "2025"
+    scope: "En todos los frentes",
+    commitment: "Innegociable"
   },
   {
-    title: "Estación Central Línea 2 del Metro",
-    short: "Metro Línea 2",
-    category: "Infraestructura Urbana",
-    desc: "Estación subterránea de 3 niveles a 26 metros de profundidad, con muros pantalla de 40 m y túneles de 9.7 m de diámetro bajo el Cercado de Lima.",
-    longDesc: "Obra clave del primer metro subterráneo del Perú. La estación central de 3 niveles a 26 metros de profundidad fue construida con el método de muros pantalla y losa de fondo, excavando 180,000 m³ de suelo limeño. Incluye 4 andenes de 180 metros para trenes de 7 coches, 12 escaleras mecánicas, ascensores panorámicos y sistemas de ventilación forzada. La ingeniería geotécnica trabajó sobre el suelo blando de Lima para garantizar asentamientos menores a 2 cm.",
+    title: "Responsabilidad Social",
+    short: "Responsabilidad",
+    category: "Responsabilidad",
+    desc: "Construimos con la comunidad, no solo en la comunidad: empleo local, proveedores de la zona y diálogo permanente.",
+    longDesc: "Cada obra convive con personas y generamos desarrollo donde trabajamos. Priorizamos la contratación de mano de obra local, capacitamos a jóvenes de la zona y coordinamos con vecinos y municipalidades para minimizar molestias. Creemos que una obra exitosa beneficia a quienes la rodean.",
     image: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80&w=800",
     gallery: [
       "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80&w=800",
@@ -191,21 +191,21 @@ const projectsData: Project[] = [
       "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=800"
     ],
     specs: [
-      { label: "Cliente", value: "Metro de Lima Línea 2 S.A." },
-      { label: "Profundidad", value: "26 metros bajo tierra" },
-      { label: "Muros Pantalla", value: "40 m de profundidad" },
-      { label: "Túneles", value: "9.7 m de diámetro (TBM)" },
-      { label: "Andenes", value: "4 andenes de 180 m" }
+      { label: "Empleo local", value: "Prioridad a la zona de obra" },
+      { label: "Capacitación", value: "Programas para jóvenes técnicos" },
+      { label: "Vecinos", value: "Diálogo y coordinación constante" },
+      { label: "Municipalidades", value: "Licencias y permisos en regla" },
+      { label: "Comunidad", value: "Obras de impacto positivo" }
     ],
-    location: "Cercado de Lima, Lima",
-    year: "2026"
+    scope: "Con cada comunidad",
+    commitment: "Cercana"
   },
   {
-    title: "Colegio de Alto Rendimiento Pachacútec",
-    short: "COAR Pachacútec",
-    category: "Infraestructura Educativa",
-    desc: "Colegio de alto rendimiento con residencia estudiantil para 2,100 alumnos, 30 aulas talleres y campus deportivo en Ventanilla.",
-    longDesc: "Un campus educativo de primer nivel para los talentos académicos del Callao, con capacidad para 2,100 estudiantes en régimen de residencia. El proyecto incluye 30 aulas talleres especializadas, 6 laboratorios de ciencias, biblioteca central de 3 niveles, 2 polideportivos techados y 4 bloques residenciales. Las edificaciones fueron diseñadas con ventilación cruzada para el clima de Ventanilla y paneles solares que cubren el 70% de la demanda energética del campus.",
+    title: "Sostenibilidad",
+    short: "Sostenibilidad",
+    category: "Responsabilidad",
+    desc: "Construimos pensando en las próximas generaciones: eficiencia energética, agua y materiales responsables.",
+    longDesc: "La construcción sostenible no es una opción, es nuestra forma de trabajar. Diseñamos edificaciones eficientes en energía y agua, gestionamos residuos de obra con segregación y reciclaje, y promovemos certificaciones como LEED y EDGE en los proyectos que lo permiten.",
     image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800",
     gallery: [
       "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800",
@@ -213,21 +213,21 @@ const projectsData: Project[] = [
       "https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&q=80&w=800"
     ],
     specs: [
-      { label: "Cliente", value: "MINEDU – COAR" },
-      { label: "Estudiantes", value: "2,100 en residencia" },
-      { label: "Aulas Talleres", value: "30 aulas especializadas" },
-      { label: "Campus Deportivo", value: "2 polideportivos techados" },
-      { label: "Energía Solar", value: "70% de la demanda cubierta" }
+      { label: "Energía", value: "Diseños de alta eficiencia" },
+      { label: "Agua", value: "Sistemas de uso responsable" },
+      { label: "Residuos", value: "Segregación y reciclaje en obra" },
+      { label: "Certificaciones", value: "LEED y EDGE" },
+      { label: "Huella", value: "Menor impacto en cada etapa" }
     ],
-    location: "Ventanilla, Callao",
-    year: "2024"
+    scope: "En cada construcción",
+    commitment: "A largo plazo"
   },
   {
-    title: "Torre Corporativa Almirante Grau",
-    short: "Torre Grau",
-    category: "Edificación de Oficinas",
-    desc: "Torre de oficinas Clase A+ de 28 pisos en Miraflores con doble fachada de vidrio, certificación LEED Platinum y planta libre inteligente.",
-    longDesc: "El nuevo ícono corporativo del eje financiero de Miraflores: 28 pisos de oficinas Clase A+ sobre 42,000 m² construidos con doble fachada de vidrio Low-E que regula la ganancia térmica. Cuenta con 8 ascensores de alta velocidad, 3 sótanos de estacionamiento robotizado para 400 vehículos y un sistema BMS que automatiza iluminación, climatización y seguridad. Es el primer edificio privado del Perú con certificación LEED Platinum en operación.",
+    title: "Compromiso con el Cliente",
+    short: "Compromiso",
+    category: "Confianza",
+    desc: "Cumplimos plazos, presupuestos y promesas: el cliente es la razón de ser de cada proyecto.",
+    longDesc: "Un proyecto exitoso es aquel en el que el cliente confía de principio a fin. Nos comprometemos con cronogramas realistas, comunicamos avances y asumimos responsabilidad plena por la calidad de lo entregado, acompañando al cliente incluso después de la entrega con garantías y soporte técnico.",
     image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&q=80&w=800",
     gallery: [
       "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&q=80&w=800",
@@ -235,21 +235,21 @@ const projectsData: Project[] = [
       "https://images.unsplash.com/photo-1429497419816-9ca5cfb4571a?auto=format&fit=crop&q=80&w=800"
     ],
     specs: [
-      { label: "Cliente", value: "Fondo Inmobiliario Grau" },
-      { label: "Altura", value: "28 pisos (110 metros)" },
-      { label: "Certificación", value: "LEED Platinum" },
-      { label: "Área Construida", value: "42,000 m²" },
-      { label: "Estacionamiento", value: "400 vehículos robotizados" }
+      { label: "Plazos", value: "Cronogramas cumplidos" },
+      { label: "Presupuesto", value: "Control y rendición de costos" },
+      { label: "Garantías", value: "Post-entrega real y cumplida" },
+      { label: "Comunicación", value: "Un solo canal responsable" },
+      { label: "Satisfacción", value: "Clientes que vuelven" }
     ],
-    location: "Miraflores, Lima",
-    year: "2025"
+    scope: "En cada relación",
+    commitment: "Total"
   },
   {
-    title: "Puente Atirantado Rímac",
-    short: "Puente Rímac",
-    category: "Infraestructura Vial",
-    desc: "Puente atirantado de 480 metros con pilón central de 120 metros, 6 carriles y diseño sísmico para cruzar el río Rímac.",
-    longDesc: "El puente atirantado más largo del Perú: 480 metros de tablero sustentados por 72 tirantes de acero desde un pilón central de 120 metros en forma de diamante. Con 6 carriles y veredas peatonales panorámicas, une los distritos del Rímac y el Callao descongestionando los accesos al puerto. El análisis dinámico consideró sismos máximos creíbles con periodo de retorno de 2,500 años, y la construcción por voladizos sucesivos se completó en 28 meses sin interrumpir el tránsito del río.",
+    title: "Respeto",
+    short: "Respeto",
+    category: "Confianza",
+    desc: "Tratamos a cada persona con dignidad: colaboradores, subcontratistas, clientes y comunidad.",
+    longDesc: "El respeto es la base del trabajo en equipo y de las relaciones de largo plazo. Garantizamos condiciones laborales justas, trato digno a subcontratistas y proveedores, y cumplimiento puntual de pagos. Un ambiente de respeto construye mejores obras y mejores equipos.",
     image: "https://images.unsplash.com/photo-1465447142348-e9952c393450?auto=format&fit=crop&q=80&w=800",
     gallery: [
       "https://images.unsplash.com/photo-1465447142348-e9952c393450?auto=format&fit=crop&q=80&w=800",
@@ -257,21 +257,21 @@ const projectsData: Project[] = [
       "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=800"
     ],
     specs: [
-      { label: "Cliente", value: "Ministerio de Transportes (MTC)" },
-      { label: "Longitud", value: "480 metros de tablero" },
-      { label: "Pilón", value: "120 metros en forma de diamante" },
-      { label: "Tirantes", value: "72 tirantes de acero" },
-      { label: "Construcción", value: "Voladizos sucesivos (28 meses)" }
+      { label: "Colaboradores", value: "Trato digno y justo" },
+      { label: "Pagos", value: "Oportunos a proveedores" },
+      { label: "Subcontratistas", value: "Relaciones transparentes" },
+      { label: "Diversidad", value: "Equipos inclusivos" },
+      { label: "Clima laboral", value: "Seguro y saludable" }
     ],
-    location: "Rímac – Callao, Lima",
-    year: "2026"
+    scope: "Con todas las personas",
+    commitment: "Recíproco"
   },
   {
-    title: "Centro Comercial y de Convenciones Surco",
-    short: "Mall Surco",
-    category: "Edificación Comercial",
-    desc: "Complejo comercial de 3 niveles con 120 tiendas, centro de convenciones para 5,000 personas y estacionamiento para 2,500 vehículos.",
-    longDesc: "Un nuevo polo comercial en el sur de Lima: 3 niveles de tiendas ancla y boutiques, un centro de convenciones con salón principal para 5,000 personas y una plaza central de eventos con techo retráctil. La estructura de 90,000 m² usa losas postensadas de gran luz que permiten columnas cada 16 metros para máxima flexibilidad comercial. Incluye 2,500 estacionamientos en 5 sótanos y accesos directos desde la Panamericana Sur.",
+    title: "Mejora Continua",
+    short: "Mejora",
+    category: "Confianza",
+    desc: "Cada obra nos deja lecciones: medimos resultados, aprendemos y aplicamos lo aprendido en el siguiente proyecto.",
+    longDesc: "No nos conformamos con terminar bien: queremos terminar mejor. Al cierre de cada obra realizamos una revisión de lecciones aprendidas —plazos, costos, calidad y seguridad— y las aplicamos sistemáticamente en los siguientes proyectos, mejorando nuestros estándares año tras año.",
     image: "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&q=80&w=800",
     gallery: [
       "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&q=80&w=800",
@@ -279,28 +279,28 @@ const projectsData: Project[] = [
       "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=800"
     ],
     specs: [
-      { label: "Cliente", value: "Inmobiliaria Surco Plaza" },
-      { label: "Tiendas", value: "120 locales comerciales" },
-      { label: "Convenciones", value: "Salón para 5,000 personas" },
-      { label: "Estructura", value: "Losas postensadas de 16 m de luz" },
-      { label: "Estacionamiento", value: "2,500 vehículos en 5 sótanos" }
+      { label: "Lecciones", value: "Revisión post-proyecto" },
+      { label: "Métricas", value: "KPIs de calidad y plazo" },
+      { label: "Estándares", value: "Actualizados tras cada obra" },
+      { label: "Retroalimentación", value: "De clientes y equipos" },
+      { label: "Evolución", value: "Mejoramos cada año" }
     ],
-    location: "Santiago de Surco, Lima",
-    year: "2024"
+    scope: "Proyecto tras proyecto",
+    commitment: "Sin límite"
   }
 ];
 
-const galleryItems = projectsData.map((project) => ({
-  image: project.image,
-  text: project.short
+const galleryItems = valuesData.map((value) => ({
+  image: value.image,
+  text: value.short
 }));
 
 export default function Portfolio() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedValue, setSelectedValue] = useState<Value | null>(null);
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
 
   useEffect(() => {
-    if (selectedProject) {
+    if (selectedValue) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -308,19 +308,19 @@ export default function Portfolio() {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedProject]);
+  }, [selectedValue]);
 
-  const handleOpenModal = useCallback((project: Project) => {
-    setSelectedProject(project);
+  const handleOpenModal = useCallback((value: Value) => {
+    setSelectedValue(value);
     setActiveImageIndex(0);
   }, []);
 
   const handleGallerySelect = useCallback((index: number) => {
-    handleOpenModal(projectsData[index]);
+    handleOpenModal(valuesData[index]);
   }, [handleOpenModal]);
 
   const handleCloseModal = useCallback(() => {
-    setSelectedProject(null);
+    setSelectedValue(null);
   }, []);
 
   const handleContactClick = useCallback(() => {
@@ -332,7 +332,7 @@ export default function Portfolio() {
   }, [handleCloseModal]);
 
   return (
-    <section className={`section-padding ${styles.portfolio}`} id="portfolio">
+    <section className={`section-padding ${styles.portfolio}`} id="valores">
       <motion.div 
         className={styles.header}
         initial={{ opacity: 0, y: 50 }}
@@ -340,7 +340,7 @@ export default function Portfolio() {
         viewport={{ once: true, margin: "-120px" }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       >
-        <span className={styles.badge}>Portafolio de Obras</span>
+        <span className={styles.badge}>Nuestros Valores</span>
         <ScrollFloat
           animationDuration={1}
           ease="back.inOut(2)"
@@ -349,10 +349,10 @@ export default function Portfolio() {
           stagger={0.03}
           containerClassName={styles.title}
         >
-          Nuestros Proyectos Destacados
+          Valores y Principios
         </ScrollFloat>
         <p className={styles.subtitle}>
-          Cada estructura representa nuestro compromiso con la solidez ingenieril, la eficiencia constructiva y la preservación ambiental del entorno.
+          La integridad, la ética y el profesionalismo guían cada decisión que tomamos: estos son los principios que cimentan cada obra y cada relación con nuestros clientes.
         </p>
       </motion.div>
 
@@ -365,7 +365,7 @@ export default function Portfolio() {
       >
         <div className={styles.galleryHint}>
           <MousePointerClick size={16} />
-          <span>Desliza con la rueda del mouse o arrastra para explorar · Haz clic en una obra para ver los detalles</span>
+          <span>Desliza con la rueda del mouse o arrastra para explorar · Haz clic en un valor para conocerlo en detalle</span>
         </div>
         <div className={styles.galleryContainer}>
           <CircularGallery
@@ -383,7 +383,7 @@ export default function Portfolio() {
 
       {/* Modern Overlay Modal */}
       <AnimatePresence>
-        {selectedProject && (
+        {selectedValue && (
           <motion.div 
             className={styles.modalOverlay} 
             onClick={handleCloseModal}
@@ -417,8 +417,8 @@ export default function Portfolio() {
                     <AnimatePresence mode="wait">
                       <motion.img 
                         key={activeImageIndex}
-                        src={selectedProject.gallery[activeImageIndex]} 
-                        alt={selectedProject.title} 
+                        src={selectedValue.gallery[activeImageIndex]} 
+                        alt={selectedValue.title} 
                         className={styles.modalActiveImage}
                         initial={{ opacity: 0, scale: 0.98 }}
                         animate={{ opacity: 1, scale: 1 }}
@@ -428,7 +428,7 @@ export default function Portfolio() {
                     </AnimatePresence>
                   </div>
                   <div className={styles.modalThumbnails}>
-                    {selectedProject.gallery.map((imgUrl, thumbIdx) => (
+                    {selectedValue.gallery.map((imgUrl, thumbIdx) => (
                       <motion.button
                         key={thumbIdx}
                         className={`${styles.modalThumbnailBtn} ${activeImageIndex === thumbIdx ? styles.activeThumbnail : ''}`}
@@ -450,18 +450,18 @@ export default function Portfolio() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1, duration: 0.4 }}
                   >
-                    <span className={styles.modalCategoryBadge}>{selectedProject.category}</span>
-                    <h3 className={styles.modalTitle}>{selectedProject.title}</h3>
-                    <p className={styles.modalShortDesc}>{selectedProject.desc}</p>
+                    <span className={styles.modalCategoryBadge}>{selectedValue.category}</span>
+                    <h3 className={styles.modalTitle}>{selectedValue.title}</h3>
+                    <p className={styles.modalShortDesc}>{selectedValue.desc}</p>
                     
                     <div className={styles.modalMetaRow}>
                       <span className={styles.modalMetaItem}>
-                        <MapPin size={16} className={styles.metaIcon} />
-                        {selectedProject.location}
+                        <ShieldCheck size={16} className={styles.metaIcon} />
+                        Alcance: {selectedValue.scope}
                       </span>
                       <span className={styles.modalMetaItem}>
-                        <Calendar size={16} className={styles.metaIcon} />
-                        {selectedProject.year}
+                        <BadgeCheck size={16} className={styles.metaIcon} />
+                        Compromiso: {selectedValue.commitment}
                       </span>
                     </div>
                   </motion.div>
@@ -480,8 +480,8 @@ export default function Portfolio() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2, duration: 0.4 }}
                   >
-                    <h4 className={styles.sectionHeading}>Resumen del Proyecto</h4>
-                    <p className={styles.modalLongDesc}>{selectedProject.longDesc}</p>
+                    <h4 className={styles.sectionHeading}>En qué creemos</h4>
+                    <p className={styles.modalLongDesc}>{selectedValue.longDesc}</p>
                   </motion.div>
 
                   <motion.div 
@@ -498,9 +498,9 @@ export default function Portfolio() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3, duration: 0.4 }}
                   >
-                    <h4 className={styles.sectionHeading}>Especificaciones Técnicas</h4>
+                    <h4 className={styles.sectionHeading}>Cómo lo ponemos en práctica</h4>
                     <div className={styles.modalSpecsList}>
-                      {selectedProject.specs.map((spec, specIdx) => (
+                      {selectedValue.specs.map((spec, specIdx) => (
                         <motion.div 
                           key={specIdx} 
                           className={styles.modalSpecItem}
@@ -524,7 +524,7 @@ export default function Portfolio() {
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    Consultar por un proyecto similar <ArrowRight size={16} className={styles.ctaIcon} />
+                    Trabaja con nosotros <ArrowRight size={16} className={styles.ctaIcon} />
                   </motion.button>
                 </div>
               </div>

@@ -3,6 +3,7 @@ import { animate, createTimeline, stagger } from 'animejs';
 import { ArrowRight, Compass, ShieldCheck } from 'lucide-react';
 import House3D from './3d/House3D';
 import SplitText from './animations/SplitText';
+import DarkVeil from './animations/DarkVeil';
 import styles from '../styles/Hero.module.css';
 
 export default function Hero() {
@@ -55,11 +56,19 @@ export default function Hero() {
 
   return (
     <section className={styles.hero} id="hero">
-      {/* Dynamic Corporate Background Video & Overlay */}
+      {/* Fondo orgánico animado en bordó (DarkVeil) */}
+      <div className={styles.darkVeilWrap}>
+        <DarkVeil
+          hueShift={0}
+          noiseIntensity={0}
+          scanlineIntensity={0}
+          speed={0.5}
+          scanlineFrequency={0}
+          warpAmount={0}
+          resolutionScale={0.75}
+        />
+      </div>
       <div className={styles.videoOverlay}></div>
-      <video autoPlay loop muted playsInline className={styles.videoBackground}>
-        <source src="https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c0547ef2d12f30d9e96c469b88cf3e20&profile_id=165&oauth2_token_id=57447761" type="video/mp4" />
-      </video>
 
       <div className={styles.container} ref={containerRef}>
         <div className={styles.content}>

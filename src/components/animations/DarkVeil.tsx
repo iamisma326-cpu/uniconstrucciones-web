@@ -9,9 +9,7 @@ void main(){gl_Position=vec4(position,0.0,1.0);}
 `;
 
 const fragment = `
-#ifdef GL_ES
-precision lowp float;
-#endif
+precision highp float;
 uniform vec2 uResolution;
 uniform float uTime;
 uniform float uHueShift;
@@ -55,16 +53,16 @@ void mainImage(out vec4 fragColor,in vec2 fragCoord){
     fragColor=cppn_fn(uv,0.1*sin(0.3*uTime),0.1*sin(0.69*uTime),0.1*sin(0.44*uTime));
 }
 
-/* Paleta UNICONSTRUCCIONES: mapea el patrón orgánico a un degradado bordó */
+/* Paleta UNICONSTRUCCIONES: mapea el patrón orgánico a un degradado bordó con contraste visible */
 vec3 burgundyRamp(float t){
-    vec3 deep  = vec3(0.035, 0.0, 0.012);    // ~#090003
-    vec3 mid   = vec3(0.22, 0.0, 0.055);     // ~#38000E
+    vec3 deep  = vec3(0.035, 0.0, 0.01);     // ~#090002
+    vec3 mid   = vec3(0.25, 0.0, 0.062);     // ~#40000F
     vec3 brand = vec3(0.502, 0.0, 0.125);    // #800020
-    vec3 light = vec3(0.651, 0.227, 0.322);  // #A63A52
+    vec3 light = vec3(0.70, 0.27, 0.36);     // #B3455C
     t = clamp(t, 0.0, 1.0);
-    vec3 col = mix(deep, mid, smoothstep(0.12, 0.42, t));
-    col = mix(col, brand, smoothstep(0.42, 0.68, t));
-    col = mix(col, light, smoothstep(0.68, 0.95, t));
+    vec3 col = mix(deep, mid, smoothstep(0.15, 0.45, t));
+    col = mix(col, brand, smoothstep(0.45, 0.72, t));
+    col = mix(col, light, smoothstep(0.72, 0.95, t));
     return col;
 }
 
@@ -135,6 +133,9 @@ export default function DarkVeil({
       const w = parent.clientWidth;
       const h = parent.clientHeight;
       renderer.setSize(w * resolutionScale, h * resolutionScale);
+      // ogl fija el tamaño CSS en px — lo anulamos para que el canvas SIEMPRE cubra el 100%
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
       program.uniforms.uResolution.value.set(w, h);
     };
 

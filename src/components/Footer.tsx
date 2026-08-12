@@ -14,7 +14,7 @@ export default function Footer() {
               <div className={styles.logoIconInner}></div>
             </div>
             <span>
-              UNI<ShinyText text="CONSTRUCCIONES" className={styles.logoAccent} speed={2.5} color="#C69A23" shineColor="#F4CE5D" spread={120} delay={0.8} />
+              UNI<ShinyText text="CONSTRUCCIONES" className={styles.logoAccent} speed={2.5} color="#F3F3F3" shineColor="#FFFFFF" spread={120} delay={0.8} />
             </span>
           </div>
           <p className={styles.desc}>

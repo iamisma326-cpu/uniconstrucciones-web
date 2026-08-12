@@ -371,7 +371,7 @@ export default function Portfolio() {
           <CircularGallery
             items={galleryItems}
             bend={1}
-            textColor="#F4CE5D"
+            textColor="#800020"
             borderRadius={0.05}
             font="bold 28px Inter"
             scrollEase={0.05}

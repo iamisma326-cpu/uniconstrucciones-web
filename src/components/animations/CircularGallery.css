@@ -10,7 +10,7 @@
 }
 
 .circular-gallery:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid #800020;
   outline-offset: 4px;
 }
 

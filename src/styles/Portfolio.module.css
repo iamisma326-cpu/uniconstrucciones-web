@@ -1,6 +1,6 @@
 .portfolio {
-  background-color: #F8FAFC;
-  background-image: linear-gradient(rgba(248, 250, 252, 0.94), rgba(248, 250, 252, 0.98)), url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1920&q=80');
+  background-color: #F3F3F3;
+  background-image: linear-gradient(rgba(243, 243, 243, 0.94), rgba(243, 243, 243, 0.98)), url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1920&q=80');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -15,7 +15,7 @@
 .badge {
   display: inline-block;
   padding: 6px 16px;
-  background-color: rgba(44, 122, 123, 0.1);
+  background-color: rgba(128, 0, 32, 0.08);
   color: var(--color-accent);
   font-size: 0.75rem;
   font-weight: 700;
@@ -103,7 +103,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(15, 23, 42, 0.7);
+  background-color: rgba(20, 20, 20, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   z-index: 1000;
@@ -121,8 +121,8 @@
   max-height: 90vh;
   overflow-y: auto;
   position: relative;
-  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
-  border: 1px solid rgba(27, 58, 92, 0.08);
+  box-shadow: 0 25px 50px -12px rgba(20, 20, 20, 0.3);
+  border: 1px solid rgba(34, 34, 34, 0.1);
 }
 
 /* Custom scrollbar for modal content */
@@ -135,20 +135,20 @@
 }
 
 .modalContent::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.2);
+  background: rgba(128, 0, 32, 0.2);
   border-radius: 4px;
 }
 
 .modalContent::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.4);
+  background: rgba(128, 0, 32, 0.4);
 }
 
 .closeBtn {
   position: absolute;
   top: 20px;
   right: 20px;
-  background-color: rgba(241, 245, 249, 0.8);
-  border: 1px solid rgba(27, 58, 92, 0.08);
+  background-color: rgba(243, 243, 243, 0.9);
+  border: 1px solid rgba(34, 34, 34, 0.1);
   color: var(--color-primary);
   width: 40px;
   height: 40px;
@@ -163,7 +163,7 @@
 
 .closeBtn:hover {
   background-color: var(--color-primary);
-  color: var(--color-secondary);
+  color: #FFFFFF;
   transform: rotate(90deg) scale(1.05);
 }
 
@@ -186,8 +186,8 @@
   aspect-ratio: 4/3;
   border-radius: 16px;
   overflow: hidden;
-  background-color: #f1f5f9;
-  border: 1px solid rgba(27, 58, 92, 0.05);
+  background-color: #F3F3F3;
+  border: 1px solid rgba(34, 34, 34, 0.08);
 }
 
 .modalActiveImage {
@@ -246,7 +246,7 @@
   font-size: 0.7rem;
   font-weight: 700;
   color: var(--color-accent);
-  background-color: rgba(44, 122, 123, 0.08);
+  background-color: rgba(128, 0, 32, 0.08);
   padding: 4px 10px;
   border-radius: 6px;
   text-transform: uppercase;
@@ -289,7 +289,7 @@
 
 .modalDivider {
   height: 1px;
-  background-color: rgba(27, 58, 92, 0.08);
+  background-color: rgba(34, 34, 34, 0.1);
   margin: 24px 0;
 }
 
@@ -319,7 +319,7 @@
   justify-content: space-between;
   font-size: 0.9rem;
   padding-bottom: 10px;
-  border-bottom: 1px dashed rgba(27, 58, 92, 0.06);
+  border-bottom: 1px dashed rgba(34, 34, 34, 0.08);
 }
 
 .modalSpecItem:last-child {
@@ -341,7 +341,7 @@
   margin-top: auto;
   padding: 14px 24px;
   background-color: var(--color-primary);
-  color: var(--color-secondary);
+  color: #FFFFFF;
   border: none;
   border-radius: 12px;
   font-weight: 600;
@@ -356,10 +356,10 @@
 }
 
 .modalCtaBtn:hover {
-  background-color: var(--color-accent);
-  color: var(--color-bg-white);
+  background-color: var(--color-primary-light);
+  color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(44, 122, 123, 0.2);
+  box-shadow: 0 4px 12px rgba(128, 0, 32, 0.25);
 }
 
 .ctaIcon {

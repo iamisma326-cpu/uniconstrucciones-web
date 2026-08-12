@@ -1,6 +1,6 @@
 .services {
   background-color: var(--color-primary-dark);
-  background-image: linear-gradient(rgba(12, 28, 47, 0.94), rgba(18, 40, 63, 0.96)), url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=80');
+  background-image: linear-gradient(rgba(10, 10, 10, 0.92), rgba(46, 0, 14, 0.94)), url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=80');
   background-size: cover;
   background-position: center;
   background-attachment: fixed; /* Parallax effect */
@@ -19,15 +19,15 @@
 .badge {
   display: inline-block;
   padding: 6px 16px;
-  background-color: rgba(232, 185, 49, 0.12);
-  color: var(--color-secondary-light);
+  background-color: rgba(128, 0, 32, 0.45);
+  color: #FFFFFF;
   font-size: 0.75rem;
   font-weight: 700;
   border-radius: 50px;
   margin-bottom: 20px;
   text-transform: uppercase;
   letter-spacing: 2px;
-  border: 1px solid rgba(232, 185, 49, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.28);
 }
 
 .title {
@@ -40,7 +40,7 @@
 
 .subtitle {
   font-size: 1.05rem;
-  color: #E2E8F0;
+  color: rgba(255, 255, 255, 0.78);
   line-height: 1.6;
 }
 
@@ -88,8 +88,8 @@
 
 .card:hover {
   transform: translateY(-8px);
-  background-color: rgba(255, 255, 255, 0.07);
-  border-color: var(--color-secondary);
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.55);
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
 }
 
@@ -98,8 +98,8 @@
 }
 
 .card:hover .iconContainer {
-  background-color: var(--color-secondary);
-  color: var(--color-primary-dark);
+  background-color: var(--color-primary);
+  color: #FFFFFF;
   transform: scale(1.05);
 }
 
@@ -107,8 +107,8 @@
   width: 60px;
   height: 60px;
   border-radius: var(--border-radius-sm);
-  background-color: rgba(232, 185, 49, 0.1);
-  color: var(--color-secondary);
+  background-color: rgba(128, 0, 32, 0.35);
+  color: #FFFFFF;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -126,7 +126,7 @@
 
 .cardDesc {
   font-size: 0.95rem;
-  color: #CBD5E1;
+  color: rgba(255, 255, 255, 0.72);
   line-height: 1.6;
   margin-bottom: 24px;
   flex-grow: 1;
@@ -135,7 +135,7 @@
 .cardLink {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--color-secondary-light);
+  color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   gap: 8px;

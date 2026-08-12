@@ -1,26 +1,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 :root {
-  --color-primary: #1B3A5C;
-  --color-primary-dark: #12283F;
-  --color-primary-light: #254F7D;
-  --color-secondary: #E8B931;
-  --color-secondary-dark: #C69A23;
-  --color-secondary-light: #F4CE5D;
-  --color-bg-light: #F5F7FA;
+  /* Paleta UNICONSTRUCCIONES: bordó + carbón + gris claro + blanco */
+  --color-primary: #800020;            /* Bordó — marca */
+  --color-primary-dark: #222222;       /* Carbón — fondos oscuros */
+  --color-primary-light: #A63A52;      /* Bordó claro — hover/acentos */
+  --color-primary-deep: #4A0012;       /* Bordó profundo — gradientes */
+  --color-secondary: #F3F3F3;          /* Gris claro — acento sobre oscuro */
+  --color-secondary-dark: #FFFFFF;     /* Blanco */
+  --color-secondary-light: #FFFFFF;    /* Blanco — destacados */
+  --color-bg-light: #F3F3F3;           /* Gris claro — secciones claras */
   --color-bg-white: #FFFFFF;
-  --color-text: #2D3748;
-  --color-text-muted: #64748B;
-  --color-accent: #2C7A7B;
-  --color-accent-light: #E6FFFA;
+  --color-text: #222222;
+  --color-text-muted: rgba(34, 34, 34, 0.68);
+  --color-accent: #800020;             /* Bordó — íconos/badges/links */
+  --color-accent-light: rgba(128, 0, 32, 0.08);
+  --color-accent-muted: rgba(128, 0, 32, 0.12);
   
   --font-title: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   
   --border-radius: 16px;
   --border-radius-sm: 8px;
-  --box-shadow: 0 10px 30px -10px rgba(27, 58, 92, 0.08);
-  --box-shadow-hover: 0 20px 40px -15px rgba(27, 58, 92, 0.15);
+  --box-shadow: 0 10px 30px -10px rgba(34, 34, 34, 0.08);
+  --box-shadow-hover: 0 20px 40px -15px rgba(34, 34, 34, 0.16);
   
   --transition-speed: 0.3s;
 }

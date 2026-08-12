@@ -1,6 +1,6 @@
 .footer {
-  background-color: #090D16; /* Sophisticated luxury dark slate/charcoal instead of plain navy */
-  color: rgba(226, 232, 240, 0.85);
+  background-color: #222222; /* Carbón — paleta UNICONSTRUCCIONES */
+  color: rgba(255, 255, 255, 0.85);
   padding: 90px 48px 40px;
   font-size: 0.95rem;
   border-top: 1px solid rgba(255, 255, 255, 0.04);
@@ -61,7 +61,7 @@
 .logoIconInner {
   width: 24px;
   height: 24px;
-  border: 2px solid var(--color-secondary);
+  border: 2px solid var(--color-primary);
   transition: all var(--transition-speed) ease;
 }
 

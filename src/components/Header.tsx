@@ -30,7 +30,7 @@ export default function Header() {
           <div className={styles.logoIconInner}></div>
         </div>
         <span className={styles.logoText}>
-          UNI<ShinyText text="CONSTRUCCIONES" className={styles.logoAccent} speed={2.5} color="#C69A23" shineColor="#F4CE5D" spread={120} delay={0.8} />
+          UNI<ShinyText text="CONSTRUCCIONES" className={styles.logoAccent} speed={2.5} color={isScrolled ? '#F3F3F3' : '#800020'} shineColor={isScrolled ? '#FFFFFF' : '#A63A52'} spread={120} delay={0.8} />
         </span>
       </a>
 

@@ -102,7 +102,7 @@ export default function Services() {
             <div className={styles.iconContainer}>
               {service.icon}
             </div>
-            <div className={styles.cardAccentLine} style={{ backgroundColor: index % 2 === 0 ? 'var(--color-secondary)' : 'var(--color-secondary-light)' }}></div>
+            <div className={styles.cardAccentLine} style={{ backgroundColor: index % 2 === 0 ? 'var(--color-primary-light)' : 'rgba(255, 255, 255, 0.65)' }}></div>
             <h3 className={styles.cardTitle}>{service.title}</h3>
             <p className={styles.cardDesc}>{service.description}</p>
             <a href={service.link} className={styles.cardLink}>

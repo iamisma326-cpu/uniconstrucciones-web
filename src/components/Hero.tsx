@@ -3,7 +3,7 @@ import { animate, createTimeline, stagger } from 'animejs';
 import { ArrowRight, Compass, ShieldCheck } from 'lucide-react';
 import House3D from './3d/House3D';
 import SplitText from './animations/SplitText';
-import DarkVeil from './animations/DarkVeil';
+import GradientWaves from './animations/GradientWaves';
 import styles from '../styles/Hero.module.css';
 
 export default function Hero() {
@@ -56,16 +56,29 @@ export default function Hero() {
 
   return (
     <section className={styles.hero} id="hero">
-      {/* Fondo orgánico animado en bordó (DarkVeil) */}
-      <div className={styles.darkVeilWrap}>
-        <DarkVeil
-          hueShift={0}
-          noiseIntensity={0}
-          scanlineIntensity={0}
-          speed={0.5}
-          scanlineFrequency={0}
-          warpAmount={0}
-          resolutionScale={0.75}
+      {/* Fondo de olas raymarched en bordó (GradientWaves) */}
+      <div className={styles.waveBackground}>
+        <GradientWaves
+          horizonColor="#3A0010"
+          waveColor="#800020"
+          crestColor="#B3455C"
+          speed={0.25}
+          amplitude={2.2}
+          waveScale={0.55}
+          waveRatio={0.9}
+          swell={35}
+          turbulence={20}
+          tilt={1.05}
+          zoom={1.0}
+          height={4.5}
+          fogDepth={10}
+          detail="medium"
+          brightness={0.9}
+          opacity={0.85}
+          mouseInteraction={true}
+          parallaxStrength={0.4}
+          grain={true}
+          grainIntensity={0.04}
         />
       </div>
       <div className={styles.videoOverlay}></div>

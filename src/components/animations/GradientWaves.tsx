@@ -17,14 +17,14 @@ const detailToSteps = (detail: Detail): number => {
   return 70.0;
 };
 
-const vertex = `#version 300 es
-in vec2 position;
+const vertex = `
+attribute vec2 position;
 void main() {
   gl_Position = vec4(position, 0.0, 1.0);
 }
 `;
 
-const fragment = `#version 300 es
+const fragment = `
 precision highp float;
 uniform vec2 iResolution;
 uniform float iTime;
@@ -49,7 +49,6 @@ uniform bool uEnableMouse;
 uniform vec3 uHorizonColor;
 uniform vec3 uWaveColor;
 uniform vec3 uCrestColor;
-out vec4 fragColor;
 
 const float MAX_DIST = 20000.0;
 
@@ -125,7 +124,7 @@ void main() {
     alpha += (g - 0.5) * uGrainIntensity;
   }
   alpha = clamp(alpha, 0.0, 1.0);
-  fragColor = vec4(col * alpha, alpha);
+  gl_FragColor = vec4(col * alpha, alpha);
 }
 `;
 
@@ -192,7 +191,7 @@ export default function GradientWaves({
     if (!container) return;
 
     const renderer = new Renderer({
-      webgl: 2,
+      webgl: 1,
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,

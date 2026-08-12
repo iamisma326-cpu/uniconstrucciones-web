@@ -1,0 +1,24 @@
+.split-parent {
+  display: inline-block;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+.split-line {
+  display: block;
+}
+
+.split-word {
+  display: inline-block;
+}
+
+.split-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-parent {
+    overflow: visible !important;
+  }
+}

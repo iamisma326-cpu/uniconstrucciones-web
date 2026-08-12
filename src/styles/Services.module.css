@@ -1,0 +1,204 @@
+.services {
+  background-color: var(--color-primary-dark);
+  background-image: linear-gradient(rgba(12, 28, 47, 0.94), rgba(18, 40, 63, 0.96)), url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Parallax effect */
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.header {
+  max-width: 700px;
+  margin: 0 auto 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background-color: rgba(232, 185, 49, 0.12);
+  color: var(--color-secondary-light);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 50px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 1px solid rgba(232, 185, 49, 0.25);
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 500;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: #E2E8F0;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  padding-bottom: 48px;
+}
+
+.card {
+  background-color: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--border-radius);
+  padding: 44px 36px;
+  text-align: left;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  transition: all var(--transition-speed) cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  opacity: 0; /* Animated on load via Anime.js */
+}
+
+/* Staggered column layout on desktop for architectural rhythm */
+.card:nth-child(even) {
+  margin-top: 48px;
+}
+
+.cardAccentLine {
+  width: 40px;
+  height: 2px;
+  border-radius: 2px;
+  margin: 20px 0;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: var(--color-secondary);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+}
+
+.card:hover .cardAccentLine {
+  width: 80px;
+}
+
+.card:hover .iconContainer {
+  background-color: var(--color-secondary);
+  color: var(--color-primary-dark);
+  transform: scale(1.05);
+}
+
+.iconContainer {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--border-radius-sm);
+  background-color: rgba(232, 185, 49, 0.1);
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
+  transition: all var(--transition-speed) ease;
+}
+
+.cardTitle {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+  font-family: var(--font-body);
+}
+
+.cardDesc {
+  font-size: 0.95rem;
+  color: #CBD5E1;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.cardLink {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-secondary-light);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardLink:hover {
+  color: #FFFFFF;
+}
+
+.cardLink svg {
+  transition: transform var(--transition-speed) ease;
+}
+
+.card:hover .cardLink svg {
+  transform: translateX(4px);
+}
+
+/* Responsive styles — following the shared breakpoint system */
+@media (max-width: 1200px) {
+  .grid {
+    gap: 32px;
+  }
+  .header {
+    margin-bottom: 44px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    gap: 24px;
+  }
+  .card {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-bottom: 0;
+  }
+  .card {
+    padding: 30px 24px;
+  }
+  .card:nth-child(even) {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    gap: 16px;
+  }
+  .card {
+    padding: 24px 20px;
+  }
+  .title {
+    font-size: 1.8rem;
+  }
+  .iconContainer {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 18px;
+  }
+}

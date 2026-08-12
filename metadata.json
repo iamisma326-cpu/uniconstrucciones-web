@@ -1,0 +1,6 @@
+{
+  "name": "Uniconstrucciones",
+  "description": "Landing page profesional para una empresa de ingeniería civil y construcción especializada, con modelado 3D interactivo, animaciones dinámicas y diseño minimalista.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

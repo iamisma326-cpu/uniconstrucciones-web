@@ -240,6 +240,14 @@ export default function GradientWaves({
     const mesh = new Mesh(gl, { geometry, program });
     ctxMap.set(container, { renderer, program, mesh });
 
+    // Diagóstico temporal: confirma si el componente monta y con qué tamaño
+    console.log('[GradientWaves] mount', {
+      webglVersion: gl.getParameter(gl.VERSION),
+      renderer: gl.getParameter(gl.RENDERER),
+      canvas: `${canvas.width}x${canvas.height}`,
+      container: `${container.clientWidth}x${container.clientHeight}`,
+    });
+
     const setSize = () => {
       const rect = container.getBoundingClientRect();
       const w = Math.max(1, Math.floor(rect.width));
@@ -248,6 +256,7 @@ export default function GradientWaves({
       const res = program.uniforms.iResolution.value;
       res[0] = gl.drawingBufferWidth;
       res[1] = gl.drawingBufferHeight;
+      console.log('[GradientWaves] resize', `${w}x${h}`, 'canvas', `${canvas.width}x${canvas.height}`);
       renderer.render({ scene: mesh });
     };
 

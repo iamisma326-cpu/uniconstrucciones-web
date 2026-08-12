@@ -61,20 +61,20 @@ export default function Hero() {
         <GradientWaves
           horizonColor="#3A0010"
           waveColor="#800020"
-          crestColor="#B3455C"
-          speed={0.25}
-          amplitude={2.2}
-          waveScale={0.55}
+          crestColor="#E08093"
+          speed={0.3}
+          amplitude={2.4}
+          waveScale={0.6}
           waveRatio={0.9}
           swell={35}
           turbulence={20}
           tilt={1.05}
           zoom={1.0}
           height={4.5}
-          fogDepth={10}
+          fogDepth={20}
           detail="medium"
-          brightness={0.9}
-          opacity={0.85}
+          brightness={1.05}
+          opacity={1.0}
           mouseInteraction={true}
           parallaxStrength={0.4}
           grain={true}

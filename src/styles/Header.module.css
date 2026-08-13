@@ -167,140 +167,77 @@
   box-shadow: 0 6px 18px rgba(128, 0, 32, 0.3);
 }
 
-.mobileMenuBtn {
-  grid-area: menu;
-  justify-self: end;
+/* ============================================================
+   MOBILE / TABLET — StaggeredMenu takes over (<= 1024px)
+   ============================================================ */
+.staggeredWrap {
+  /* Hidden on desktop; shown only on <= 1024px */
   display: none;
-  color: var(--color-primary);
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+}
+
+/* Brand logo rendered inside the staggered menu header */
+.menuLogo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #FFFFFF;
+  transition: color 0.3s ease;
+}
+
+.menuLogoBox {
+  width: 38px;
+  height: 38px;
+  background-color: var(--color-primary);
+  display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.3s ease;
+  border: 1px solid var(--color-primary);
 }
 
-.mobileMenuBtn:hover {
-  background-color: rgba(128, 0, 32, 0.08);
+.menuLogoInner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #FFFFFF;
+  transition: all 0.3s ease;
 }
 
-.scrolled .mobileMenuBtn {
+.menuLogoText {
+  letter-spacing: -0.5px;
   color: #FFFFFF;
+  transition: color 0.3s ease;
 }
 
-.scrolled .mobileMenuBtn:hover {
-  background-color: rgba(255, 255, 255, 0.12);
+.menuLogoAccent {
+  color: #FFFFFF;
+  transition: color 0.3s ease;
 }
 
-/* Responsive styles — following the shared breakpoint system */
-@media (max-width: 1200px) {
-  .header {
-    padding: 0 32px;
-  }
-  .nav {
-    gap: 24px;
-  }
+/* When the staggered menu opens, the panel is light: flip the logo to dark */
+.staggeredWrap[data-open] .menuLogo,
+.staggeredWrap[data-open] .menuLogoText,
+.staggeredWrap[data-open] .menuLogoAccent {
+  color: var(--color-primary);
 }
 
-/* Tablet and below: the nav becomes a dropdown panel via the hamburger button */
+.staggeredWrap[data-open] .menuLogoBox {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
+.staggeredWrap[data-open] .menuLogoInner {
+  border-color: var(--color-primary-dark);
+}
+
 @media (max-width: 1024px) {
   .header {
-    padding: 0 24px;
-    grid-template-columns: auto 1fr auto;
-    grid-template-areas: "logo . menu";
-  }
-
-  .nav {
-    display: none;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background-color: var(--color-bg-white);
-    padding: 12px 24px 24px;
-    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.22);
-    border-top: 3px solid var(--color-primary);
-    gap: 2px;
-    align-items: stretch;
-    z-index: 999;
-  }
-
-  .nav.open {
-    display: flex;
-    animation: nav-drop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  @keyframes nav-drop {
-    from {
-      opacity: 0;
-      transform: translateY(-12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .nav .navLink {
-    padding: 14px 14px;
-    font-size: 0.85rem;
-    border-radius: 8px;
-    transition: all 0.25s ease;
-  }
-
-  .nav .navLink::after {
     display: none;
   }
 
-  .nav .navLink:hover {
-    background-color: rgba(128, 0, 32, 0.06);
-    color: var(--color-primary);
-    padding-left: 20px;
-  }
-
-  .nav .contactBtn {
-    margin-top: 14px;
-    text-align: center;
-    justify-content: center;
-    padding: 15px 26px;
-  }
-
-  .scrolled .nav {
-    background-color: var(--color-primary-dark);
-  }
-
-  .scrolled .nav .navLink {
-    color: rgba(255, 255, 255, 0.9);
-  }
-
-  .scrolled .nav .navLink:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: var(--color-secondary);
-  }
-
-  .mobileMenuBtn {
-    display: flex;
-  }
-}
-
-@media (max-width: 480px) {
-  .header {
-    padding: 0 16px;
-  }
-  .logo {
-    font-size: 1.1rem;
-    gap: 8px;
-  }
-  .logoIconBox {
-    width: 32px;
-    height: 32px;
-  }
-  .mobileMenuBtn {
-    width: 40px;
-    height: 40px;
-  }
-  .nav {
-    padding: 10px 16px 20px;
+  .staggeredWrap {
+    display: block;
   }
 }

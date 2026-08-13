@@ -57,25 +57,10 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className={styles.legalCol}>
-          <h4 className={styles.colTitle}>Regulaciones</h4>
-          <ul className={styles.linkList}>
-            <li><Link to="/nosotros" className={styles.link}>Normas Sismorresistentes</Link></li>
-            <li><Link to="/nosotros" className={styles.link}>Certificación LEED</Link></li>
-            <li><Link to="/nosotros" className={styles.link}>Seguridad de Obra (OSHA)</Link></li>
-            <li><Link to="/nosotros" className={styles.link}>Metodología BIM</Link></li>
-            <li><Link to="/contacto" className={styles.link}>Canal de Licitaciones</Link></li>
-          </ul>
-        </div>
       </div>
 
       <div className={styles.copyrightRow}>
         <span>&copy; {currentYear} Uniconstrucciones S.A. Todos los derechos reservados.</span>
-        <div className={styles.legalLinks}>
-          <a href="#legal" className={styles.legalLink}>Política de Privacidad</a>
-          <a href="#legal" className={styles.legalLink}>Términos de Servicio</a>
-          <a href="#legal" className={styles.legalLink}>Mapa del Sitio</a>
-        </div>
       </div>
     </footer>
   );

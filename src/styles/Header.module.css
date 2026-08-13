@@ -70,31 +70,12 @@
   transition: color 0.3s ease;
 }
 
-.logoIconBox {
+.logoImg {
   width: 38px;
   height: 38px;
-  background-color: var(--color-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  border: 1px solid var(--color-primary);
-}
-
-.logoIconInner {
-  width: 22px;
-  height: 22px;
-  border: 2px solid #FFFFFF;
-  transition: all 0.3s ease;
-}
-
-.scrolled .logoIconBox {
-  background-color: var(--color-secondary);
-  border-color: var(--color-secondary);
-}
-
-.scrolled .logoIconInner {
-  border-color: var(--color-primary-dark);
+  object-fit: contain;
+  border-radius: 6px;
+  flex-shrink: 0;
 }
 
 .logoText {
@@ -187,22 +168,12 @@
   transition: color 0.3s ease;
 }
 
-.menuLogoBox {
+.menuLogoImg {
   width: 38px;
   height: 38px;
-  background-color: var(--color-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  border: 1px solid var(--color-primary);
-}
-
-.menuLogoInner {
-  width: 22px;
-  height: 22px;
-  border: 2px solid #FFFFFF;
-  transition: all 0.3s ease;
+  object-fit: contain;
+  border-radius: 6px;
+  flex-shrink: 0;
 }
 
 .menuLogoText {
@@ -221,15 +192,6 @@
 .staggeredWrap[data-open] .menuLogoText,
 .staggeredWrap[data-open] .menuLogoAccent {
   color: var(--color-primary);
-}
-
-.staggeredWrap[data-open] .menuLogoBox {
-  background-color: var(--color-secondary);
-  border-color: var(--color-secondary);
-}
-
-.staggeredWrap[data-open] .menuLogoInner {
-  border-color: var(--color-primary-dark);
 }
 
 @media (max-width: 1024px) {

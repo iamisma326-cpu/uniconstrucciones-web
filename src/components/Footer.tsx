@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { HardHat, Linkedin, Facebook, Instagram, Twitter } from 'lucide-react';
+import { Linkedin, Facebook, Instagram, Twitter } from 'lucide-react';
 import ShinyText from './animations/ShinyText';
 import styles from '../styles/Footer.module.css';
 
@@ -11,9 +11,7 @@ export default function Footer() {
       <div className={styles.container}>
         <div className={styles.brandCol}>
           <div className={styles.logo}>
-            <div className={styles.logoIconBox}>
-              <div className={styles.logoIconInner}></div>
-            </div>
+            <img src="/imgs/logo.jpeg" alt="Logo de Uniconstrucciones" className={styles.logoImg} draggable={false} />
             <span>
               UNI<ShinyText text="CONSTRUCCIONES" className={styles.logoAccent} speed={2.5} color="#F3F3F3" shineColor="#FFFFFF" spread={120} delay={0.8} />
             </span>

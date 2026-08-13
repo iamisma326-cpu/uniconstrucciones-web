@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { HardHat, PhoneCall } from 'lucide-react';
+import { PhoneCall } from 'lucide-react';
 import ShinyText from './animations/ShinyText';
 import StaggeredMenu from './animations/StaggeredMenu';
 import styles from '../styles/Header.module.css';
@@ -42,9 +42,7 @@ export default function Header() {
       {/* Desktop header (> 1024px): horizontal nav */}
       <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`} id="main-header">
         <Link to="/" className={styles.logo}>
-          <div className={styles.logoIconBox}>
-            <div className={styles.logoIconInner}></div>
-          </div>
+          <img src="/imgs/logo.jpeg" alt="Logo de Uniconstrucciones" className={styles.logoImg} draggable={false} />
           <span className={styles.logoText}>
             UNI<ShinyText text="CONSTRUCCIONES" className={styles.logoAccent} speed={2.5} color={isScrolled ? '#F3F3F3' : '#800020'} shineColor={isScrolled ? '#FFFFFF' : '#A63A52'} spread={120} delay={0.8} />
           </span>
@@ -79,9 +77,7 @@ export default function Header() {
         onNavigate={(link) => navigate(link)}
         logo={
           <div className={styles.menuLogo}>
-            <div className={styles.menuLogoBox}>
-              <div className={styles.menuLogoInner}></div>
-            </div>
+            <img src="/imgs/logo.jpeg" alt="Logo de Uniconstrucciones" className={styles.menuLogoImg} draggable={false} />
             <span className={styles.menuLogoText}>
               UNI<span className={styles.menuLogoAccent}>CONSTRUCCIONES</span>
             </span>

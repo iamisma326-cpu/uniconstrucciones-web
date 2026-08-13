@@ -71,9 +71,9 @@
 }
 
 .logoImg {
-  width: 38px !important;
-  height: 38px !important;
-  max-width: 38px !important;
+  width: 44px !important;
+  height: 44px !important;
+  max-width: 44px !important;
   object-fit: contain;
   border-radius: 6px;
   flex-shrink: 0;
@@ -170,9 +170,9 @@
 }
 
 .menuLogoImg {
-  width: 38px !important;
-  height: 38px !important;
-  max-width: 38px !important;
+  width: 44px !important;
+  height: 44px !important;
+  max-width: 44px !important;
   object-fit: contain;
   border-radius: 6px;
   flex-shrink: 0;

@@ -11,7 +11,7 @@ export default function Footer() {
       <div className={styles.container}>
         <div className={styles.brandCol}>
           <div className={styles.logo}>
-            <img src="/imgs/logo.png" alt="Logo de Uniconstrucciones" className={styles.logoImg} draggable={false} />
+            <img src="/imgs/logo.png" alt="Logo de Uniconstrucciones" className={styles.logoImg} width={40} height={40} draggable={false} />
             <span>
               UNI<ShinyText text="CONSTRUCCIONES" className={styles.logoAccent} speed={2.5} color="#F3F3F3" shineColor="#FFFFFF" spread={120} delay={0.8} />
             </span>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Foto del Gerente General (placeholder)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3a"/>
+      <stop offset="1" stop-color="#151515"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d3d3d"/>
+      <stop offset="1" stop-color="#222222"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#bg)"/>
+
+  <!-- Torso / hombros -->
+  <path d="M96 500 C96 402 304 402 304 500 Z" fill="url(#body)"/>
+
+  <!-- Cuello -->
+  <rect x="172" y="242" width="56" height="64" rx="22" fill="#2c2c2c"/>
+
+  <!-- Cabeza -->
+  <circle cx="200" cy="192" r="84" fill="#3a3a3a"/>
+
+  <!-- Casco de seguridad (bordó de la marca) -->
+  <path d="M116 168 Q116 92 200 92 Q284 92 284 168 Q284 178 274 178 L126 178 Q116 178 116 168 Z" fill="#800020"/>
+  <path d="M114 172 Q114 180 122 180 L278 180 Q286 180 286 172 L286 162 Q286 158 282 158 L118 158 Q114 158 114 162 Z" fill="#A63A52"/>
+
+  <!-- Lentes (sugerencia de rostro) -->
+  <rect x="138" y="188" width="50" height="17" rx="9" fill="#1e1e1e"/>
+  <rect x="212" y="188" width="50" height="17" rx="9" fill="#1e1e1e"/>
+  <line x1="188" y1="196" x2="212" y2="196" stroke="#1e1e1e" stroke-width="5"/>
+
+  <!-- Texto de reemplazo -->
+  <text x="200" y="350" text-anchor="middle" fill="#8a8a8a" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600">Foto del Gerente General</text>
+  <text x="200" y="376" text-anchor="middle" fill="#6a6a6a" font-family="Inter, Arial, sans-serif" font-size="13">Reemplázala en public/imgs/</text>
+</svg>

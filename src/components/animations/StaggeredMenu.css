@@ -320,8 +320,8 @@
   counter-increment: smItem;
   content: counter(smItem, decimal-leading-zero);
   position: absolute;
-  top: 0.1em;
-  right: 2.8em;
+  top: 0.2em;
+  right: 1.5em;
   font-size: 18px;
   font-weight: 400;
   color: var(--sm-accent, #800020);

@@ -42,7 +42,7 @@ export default function Footer() {
             <li><a href="#hero" className={styles.link}>Inicio</a></li>
             <li><a href="#about" className={styles.link}>Sobre Nosotros</a></li>
             <li><a href="#services" className={styles.link}>Servicios</a></li>
-            <li><a href="#obras" className={styles.link}>Obras</a></li>
+            <li><a href="#trabajo" className={styles.link}>Trabajo</a></li>
             <li><a href="#valores" className={styles.link}>Valores</a></li>
           </ul>
         </div>

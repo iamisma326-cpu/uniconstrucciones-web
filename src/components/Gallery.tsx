@@ -1,45 +1,45 @@
 import { motion } from 'motion/react';
-import { Images } from 'lucide-react';
+import { HardHat } from 'lucide-react';
 import ScrollFloat from './animations/ScrollFloat';
 import AccordionGallery from './animations/AccordionGallery';
 import styles from '../styles/Gallery.module.css';
 
-const obrasItems = [
+const trabajoItems = [
+  {
+    image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=900&h=1200',
+    label: 'Ingeniería en Obra',
+    link: '#contact',
+    alt: 'Ingeniero revisando planos en obra con casco'
+  },
   {
     image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=900&h=1200',
-    label: 'Torre Corporativa',
+    label: 'Supervisión de Estructuras',
     link: '#contact',
-    alt: 'Torre corporativa en construcción'
+    alt: 'Supervisor inspeccionando la estructura en obra'
   },
   {
-    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=900&h=1200',
-    label: 'Grúa y Estructura',
+    image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=900&h=1200',
+    label: 'Nuestro Equipo en Obra',
     link: '#contact',
-    alt: 'Grúa de construcción sobre estructura de acero'
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=900&h=1200',
-    label: 'Edificio Multifamiliar',
-    link: '#contact',
-    alt: 'Edificio multifamiliar moderno'
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=900&h=1200',
-    label: 'Planos y Diseño',
-    link: '#contact',
-    alt: 'Planos de ingeniería sobre mesa de dibujo'
+    alt: 'Cuadrilla de trabajadores de construcción con cascos'
   },
   {
     image: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&q=80&w=900&h=1200',
-    label: 'Seguridad en Obra',
+    label: 'Seguridad Primero',
     link: '#contact',
-    alt: 'Casco de seguridad sobre estructura de concreto'
+    alt: 'Casco de seguridad sobre concreto en obra'
   },
   {
-    image: 'https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&q=80&w=900&h=1200',
-    label: 'Vivienda Residencial',
+    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=900&h=1200',
+    label: 'Control de Calidad',
     link: '#contact',
-    alt: 'Vivienda residencial en construcción'
+    alt: 'Ingeniera supervisando avance con tablet en obra'
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=900&h=1200',
+    label: 'Precisión en Cada Detalle',
+    link: '#contact',
+    alt: 'Trabajador de construcción realizando tareas de precisión'
   }
 ];
 
@@ -47,7 +47,7 @@ export default function Gallery() {
   return (
     <motion.section
       className={`section-padding ${styles.gallery}`}
-      id="obras"
+      id="trabajo"
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-120px" }}
@@ -55,7 +55,7 @@ export default function Gallery() {
     >
       <div className={styles.header}>
         <span className={styles.badge}>
-          <Images size={14} /> Nuestras Obras
+          <HardHat size={14} /> Nuestro Trabajo
         </span>
         <ScrollFloat
           animationDuration={1}
@@ -65,10 +65,10 @@ export default function Gallery() {
           stagger={0.03}
           containerClassName={styles.title}
         >
-          Galería de Obras Ejecutadas
+          Así Trabajamos en Cada Obra
         </ScrollFloat>
         <p className={styles.subtitle}>
-          Una muestra de los proyectos que hemos construido en Lima y todo el Perú: edificación, infraestructura y obras civiles con la calidad que nos distingue.
+          El verdadero valor está en las personas que construyen: nuestros ingenieros y cuadrillas trabajando con dedicación, seguridad y precisión en cada proyecto de Lima y el Perú.
         </p>
       </div>
 
@@ -77,7 +77,7 @@ export default function Gallery() {
           <span>Pasa el cursor o haz clic en cada imagen para expandirla · Usa las flechas del teclado para navegar</span>
         </div>
         <AccordionGallery
-          items={obrasItems}
+          items={trabajoItems}
           defaultIndex={2}
           expandRatio={0.52}
           trigger="hover"

@@ -38,7 +38,7 @@ export default function Header() {
         <a href="#hero" className={styles.navLink} onClick={closeMenu}>Inicio</a>
         <a href="#about" className={styles.navLink} onClick={closeMenu}>Sobre Nosotros</a>
         <a href="#services" className={styles.navLink} onClick={closeMenu}>Servicios</a>
-        <a href="#obras" className={styles.navLink} onClick={closeMenu}>Obras</a>
+        <a href="#trabajo" className={styles.navLink} onClick={closeMenu}>Trabajo</a>
         <a href="#valores" className={styles.navLink} onClick={closeMenu}>Valores</a>
         <a href="#contact" className={styles.contactBtn} onClick={closeMenu}>
           <PhoneCall size={16} style={{ marginRight: '8px' }} /> Contactar

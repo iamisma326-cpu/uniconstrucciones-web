@@ -23,7 +23,7 @@ export default function App() {
         {/* 4. Services Grid with 200ms Stagger animations */}
         <Services />
 
-        {/* 4b. Gallery of executed works */}
+        {/* 4b. Gallery of our team at work */}
         <Gallery />
 
         {/* 5. Company values with circular gallery */}

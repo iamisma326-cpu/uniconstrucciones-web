@@ -2,6 +2,7 @@ import { useState, FormEvent, ChangeEvent } from 'react';
 import { Mail, Phone, MapPin, CheckCircle, Send, Clock } from 'lucide-react';
 import { motion } from 'motion/react';
 import ScrollFloat from './animations/ScrollFloat';
+import GlassCard from './GlassCard';
 import styles from '../styles/Contact.module.css';
 
 interface FormState {
@@ -123,7 +124,7 @@ export default function Contact() {
           </p>
 
           <div className={styles.detailsList}>
-            <div className={styles.detailItem}>
+            <GlassCard variant="dark" className={styles.detailItem}>
               <div className={styles.iconWrapper}>
                 <MapPin size={20} />
               </div>
@@ -131,9 +132,9 @@ export default function Contact() {
                 <span className={styles.detailLabel}>Dirección Central</span>
                 <div className={styles.detailValue}>Av. de la Ingeniería 450, Edificio Civilis, Piso 8, San Isidro, Lima, Perú</div>
               </div>
-            </div>
+            </GlassCard>
 
-            <div className={styles.detailItem}>
+            <GlassCard variant="dark" className={styles.detailItem}>
               <div className={styles.iconWrapper}>
                 <Phone size={20} />
               </div>
@@ -141,9 +142,9 @@ export default function Contact() {
                 <span className={styles.detailLabel}>Línea Directa de Obras</span>
                 <div className={styles.detailValue}>+51 1 700-1200 / +51 987 654 321</div>
               </div>
-            </div>
+            </GlassCard>
 
-            <div className={styles.detailItem}>
+            <GlassCard variant="dark" className={styles.detailItem}>
               <div className={styles.iconWrapper}>
                 <Mail size={20} />
               </div>
@@ -151,9 +152,9 @@ export default function Contact() {
                 <span className={styles.detailLabel}>Consultas Técnicas y Licitaciones</span>
                 <div className={styles.detailValue}>proyectos@civilis-ingenieria.com</div>
               </div>
-            </div>
+            </GlassCard>
 
-            <div className={styles.detailItem}>
+            <GlassCard variant="dark" className={styles.detailItem}>
               <div className={styles.iconWrapper}>
                 <Clock size={20} />
               </div>
@@ -161,11 +162,12 @@ export default function Contact() {
                 <span className={styles.detailLabel}>Horario de Atención</span>
                 <div className={styles.detailValue}>Lunes a Viernes: 8:00 AM - 6:00 PM (Sábados: 9:00 AM - 1:00 PM)</div>
               </div>
-            </div>
+            </GlassCard>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className={styles.formCard} id="contact-form" noValidate>
+        <GlassCard variant="dark" className={styles.formCard}>
+        <form onSubmit={handleSubmit} id="contact-form" noValidate className={styles.formElement}>
           {isSuccess && (
             <div className={styles.successMessage} id="form-success-alert">
               <CheckCircle size={20} />
@@ -240,6 +242,7 @@ export default function Contact() {
             )}
           </button>
         </form>
+        </GlassCard>
       </div>
     </motion.section>
   );

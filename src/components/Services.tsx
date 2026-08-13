@@ -3,6 +3,7 @@ import { animate, stagger } from 'animejs';
 import { Ruler, Building, Landmark, Compass, ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import ScrollFloat from './animations/ScrollFloat';
+import GlassCard from './GlassCard';
 import styles from '../styles/Services.module.css';
 
 interface ServiceItem {
@@ -98,7 +99,7 @@ export default function Services() {
 
       <div className={styles.grid} ref={containerRef}>
         {servicesData.map((service, index) => (
-          <div className={styles.card} key={index} id={`service-card-${index}`}>
+          <GlassCard variant="dark" className={styles.card} key={index} id={`service-card-${index}`}>
             <div className={styles.iconContainer}>
               {service.icon}
             </div>
@@ -108,7 +109,7 @@ export default function Services() {
             <a href={service.link} className={styles.cardLink}>
               Saber más <ArrowRight size={16} />
             </a>
-          </div>
+          </GlassCard>
         ))}
       </div>
     </motion.section>

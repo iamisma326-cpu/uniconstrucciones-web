@@ -112,14 +112,16 @@
 .statsRow {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-  padding-top: 32px;
-  border-top: 1px solid rgba(34, 34, 34, 0.12);
+  gap: 24px;
 }
 
 .statItem {
+  /* Layout only — the glass effect (blur, border, glow) is provided by GlassCard */
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 24px;
 }
 
 .statNum {

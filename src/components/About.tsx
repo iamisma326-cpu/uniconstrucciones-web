@@ -4,6 +4,7 @@ import simpleParallax from 'simple-parallax-js/vanilla';
 import { Award, Shield, Cpu, Leaf } from 'lucide-react';
 import { motion } from 'motion/react';
 import ScrollFloat from './animations/ScrollFloat';
+import GlassCard from './GlassCard';
 import styles from '../styles/About.module.css';
 
 export default function About() {
@@ -155,18 +156,18 @@ export default function About() {
           </div>
 
           <div className={styles.statsRow}>
-            <div className={styles.statItem}>
+            <GlassCard variant="light" className={styles.statItem}>
               <span className={styles.statNum}>{stats.years}+</span>
               <span className={styles.statLabel}>Años de Historia</span>
-            </div>
-            <div className={styles.statItem}>
+            </GlassCard>
+            <GlassCard variant="light" className={styles.statItem}>
               <span className={styles.statNum}>{stats.projects}+</span>
               <span className={styles.statLabel}>Obras Completadas</span>
-            </div>
-            <div className={styles.statItem}>
+            </GlassCard>
+            <GlassCard variant="light" className={styles.statItem}>
               <span className={styles.statNum}>{stats.satisfaction}%</span>
               <span className={styles.statLabel}>Índice de Confianza</span>
-            </div>
+            </GlassCard>
           </div>
         </div>
       </div>

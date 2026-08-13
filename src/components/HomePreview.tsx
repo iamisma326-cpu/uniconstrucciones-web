@@ -56,7 +56,7 @@ export default function HomePreview() {
             ))}
             <div className={styles.statBadge}>
               <Award size={20} />
-              <span>Certificación ISO 9001 y normas sismorresistentes RNE</span>
+              <span>Comprometidos con la calidad, la seguridad y el cumplimiento en cada obra</span>
             </div>
           </div>
         </div>

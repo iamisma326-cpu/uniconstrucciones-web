@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { animate, createTimeline, stagger } from 'animejs';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import SplitText from './animations/SplitText';
@@ -148,12 +149,12 @@ export default function Hero() {
             Ofrecemos soluciones avanzadas de ingeniería civil e infraestructura que perduran a lo largo de las generaciones, impulsando el progreso de manera sostenible, eficiente y segura.
           </p>
           <div className={styles.actions} ref={actionsRef}>
-            <a href="#valores" className={styles.btnPrimary}>
+            <Link to="/nosotros#valores" className={styles.btnPrimary}>
               Nuestros Valores <ArrowRight size={18} />
-            </a>
-            <a href="#about" className={styles.btnSecondary}>
+            </Link>
+            <Link to="/nosotros" className={styles.btnSecondary}>
               Nuestra Historia
-            </a>
+            </Link>
           </div>
         </div>
       </div>

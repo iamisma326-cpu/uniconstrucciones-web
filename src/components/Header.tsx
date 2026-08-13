@@ -1,16 +1,17 @@
 import { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { HardHat, PhoneCall } from 'lucide-react';
 import ShinyText from './animations/ShinyText';
 import StaggeredMenu from './animations/StaggeredMenu';
 import styles from '../styles/Header.module.css';
 
 const menuItems = [
-  { label: 'Inicio', ariaLabel: 'Ir al inicio', link: '#hero' },
-  { label: 'Nosotros', ariaLabel: 'Conócenos', link: '#about' },
-  { label: 'Servicios', ariaLabel: 'Ver servicios', link: '#services' },
-  { label: 'Trabajo', ariaLabel: 'Ver nuestro trabajo', link: '#trabajo' },
-  { label: 'Valores', ariaLabel: 'Ver nuestros valores', link: '#valores' },
-  { label: 'Contacto', ariaLabel: 'Contactar', link: '#contact' }
+  { label: 'Inicio', ariaLabel: 'Ir al inicio', link: '/' },
+  { label: 'Nosotros', ariaLabel: 'Conócenos', link: '/nosotros' },
+  { label: 'Servicios', ariaLabel: 'Ver servicios', link: '/servicios' },
+  { label: 'Trabajo', ariaLabel: 'Ver nuestro trabajo', link: '/trabajo' },
+  { label: 'Valores', ariaLabel: 'Ver nuestros valores', link: '/nosotros#valores' },
+  { label: 'Contacto', ariaLabel: 'Contactar', link: '/contacto' }
 ];
 
 const socialItems = [
@@ -22,6 +23,7 @@ const socialItems = [
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,24 +42,24 @@ export default function Header() {
     <>
       {/* Desktop header (> 1024px): horizontal nav */}
       <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`} id="main-header">
-        <a href="#hero" className={styles.logo}>
+        <Link to="/" className={styles.logo}>
           <div className={styles.logoIconBox}>
             <div className={styles.logoIconInner}></div>
           </div>
           <span className={styles.logoText}>
             UNI<ShinyText text="CONSTRUCCIONES" className={styles.logoAccent} speed={2.5} color={isScrolled ? '#F3F3F3' : '#800020'} shineColor={isScrolled ? '#FFFFFF' : '#A63A52'} spread={120} delay={0.8} />
           </span>
-        </a>
+        </Link>
 
         <nav className={styles.nav} id="main-nav">
-          <a href="#hero" className={styles.navLink}>Inicio</a>
-          <a href="#about" className={styles.navLink}>Sobre Nosotros</a>
-          <a href="#services" className={styles.navLink}>Servicios</a>
-          <a href="#trabajo" className={styles.navLink}>Trabajo</a>
-          <a href="#valores" className={styles.navLink}>Valores</a>
-          <a href="#contact" className={styles.contactBtn}>
+          <Link to="/" className={styles.navLink}>Inicio</Link>
+          <Link to="/nosotros" className={styles.navLink}>Sobre Nosotros</Link>
+          <Link to="/servicios" className={styles.navLink}>Servicios</Link>
+          <Link to="/trabajo" className={styles.navLink}>Trabajo</Link>
+          <Link to="/nosotros#valores" className={styles.navLink}>Valores</Link>
+          <Link to="/contacto" className={styles.contactBtn}>
             <PhoneCall size={16} style={{ marginRight: '8px' }} /> Contactar
-          </a>
+          </Link>
         </nav>
       </header>
 
@@ -76,6 +78,7 @@ export default function Header() {
         accentColor="#800020"
         isFixed
         closeOnClickAway
+        onNavigate={(link) => navigate(link)}
         logo={
           <div className={styles.menuLogo}>
             <div className={styles.menuLogoBox}>

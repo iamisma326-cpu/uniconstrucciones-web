@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { HardHat, Linkedin, Facebook, Instagram, Twitter } from 'lucide-react';
 import ShinyText from './animations/ShinyText';
 import styles from '../styles/Footer.module.css';
@@ -39,33 +40,34 @@ export default function Footer() {
         <div className={styles.navCol}>
           <h4 className={styles.colTitle}>Navegación</h4>
           <ul className={styles.linkList}>
-            <li><a href="#hero" className={styles.link}>Inicio</a></li>
-            <li><a href="#about" className={styles.link}>Sobre Nosotros</a></li>
-            <li><a href="#services" className={styles.link}>Servicios</a></li>
-            <li><a href="#trabajo" className={styles.link}>Trabajo</a></li>
-            <li><a href="#valores" className={styles.link}>Valores</a></li>
+            <li><Link to="/" className={styles.link}>Inicio</Link></li>
+            <li><Link to="/nosotros" className={styles.link}>Sobre Nosotros</Link></li>
+            <li><Link to="/servicios" className={styles.link}>Servicios</Link></li>
+            <li><Link to="/trabajo" className={styles.link}>Trabajo</Link></li>
+            <li><Link to="/nosotros#valores" className={styles.link}>Valores</Link></li>
+            <li><Link to="/contacto" className={styles.link}>Contacto</Link></li>
           </ul>
         </div>
 
         <div className={styles.servicesCol}>
           <h4 className={styles.colTitle}>Servicios Clave</h4>
           <ul className={styles.linkList}>
-            <li><a href="#services" className={styles.link}>Diseño Estructural</a></li>
-            <li><a href="#services" className={styles.link}>Construcción Civil</a></li>
-            <li><a href="#services" className={styles.link}>Infraestructura Vial</a></li>
-            <li><a href="#services" className={styles.link}>Hidráulica y Ambiental</a></li>
-            <li><a href="#services" className={styles.link}>Edificación Sostenible</a></li>
+            <li><Link to="/servicios" className={styles.link}>Diseño Estructural</Link></li>
+            <li><Link to="/servicios" className={styles.link}>Construcción Civil</Link></li>
+            <li><Link to="/servicios" className={styles.link}>Infraestructura Vial</Link></li>
+            <li><Link to="/servicios" className={styles.link}>Hidráulica y Ambiental</Link></li>
+            <li><Link to="/servicios" className={styles.link}>Edificación Sostenible</Link></li>
           </ul>
         </div>
 
         <div className={styles.legalCol}>
           <h4 className={styles.colTitle}>Regulaciones</h4>
           <ul className={styles.linkList}>
-            <li><a href="#about" className={styles.link}>Normas Sismorresistentes</a></li>
-            <li><a href="#about" className={styles.link}>Certificación LEED</a></li>
-            <li><a href="#about" className={styles.link}>Seguridad de Obra (OSHA)</a></li>
-            <li><a href="#about" className={styles.link}>Metodología BIM</a></li>
-            <li><a href="#contact" className={styles.link}>Canal de Licitaciones</a></li>
+            <li><Link to="/nosotros" className={styles.link}>Normas Sismorresistentes</Link></li>
+            <li><Link to="/nosotros" className={styles.link}>Certificación LEED</Link></li>
+            <li><Link to="/nosotros" className={styles.link}>Seguridad de Obra (OSHA)</Link></li>
+            <li><Link to="/nosotros" className={styles.link}>Metodología BIM</Link></li>
+            <li><Link to="/contacto" className={styles.link}>Canal de Licitaciones</Link></li>
           </ul>
         </div>
       </div>

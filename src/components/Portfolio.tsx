@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ShieldCheck, BadgeCheck, ArrowRight, MousePointerClick } from 'lucide-react';
 import ScrollFloat from './animations/ScrollFloat';
@@ -296,6 +297,7 @@ const galleryItems = valuesData.map((value) => ({
 }));
 
 export default function Portfolio() {
+  const navigate = useNavigate();
   const [selectedValue, setSelectedValue] = useState<Value | null>(null);
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
 
@@ -325,11 +327,8 @@ export default function Portfolio() {
 
   const handleContactClick = useCallback(() => {
     handleCloseModal();
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [handleCloseModal]);
+    navigate('/contacto');
+  }, [handleCloseModal, navigate]);
 
   return (
     <section className={`section-padding ${styles.portfolio}`} id="valores">

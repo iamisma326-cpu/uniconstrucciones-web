@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { animate, stagger } from 'animejs';
 import { Ruler, Building, Landmark, Compass, ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -22,25 +23,25 @@ export default function Services() {
       icon: <Ruler size={28} />,
       title: "Diseño de Estructuras",
       description: "Cálculos estructurales de alta precisión adaptados a la zona de alta sismicidad de Lima y todo el Perú, bajo el Reglamento Nacional de Edificaciones (RNE).",
-      link: "#contact"
+      link: "/contacto"
     },
     {
       icon: <Building size={28} />,
       title: "Construcción Residencial",
       description: "Edificación residencial de alta gama y complejos multifamiliares en los principales distritos de Lima Metropolitana, gestionados bajo metodologías Lean Construction.",
-      link: "#contact"
+      link: "/contacto"
     },
     {
       icon: <Landmark size={28} />,
       title: "Infraestructura Vial",
       description: "Ingeniería, pavimentación y diseño geométrico de vías urbanas en Lima y carreteras a nivel nacional con alta durabilidad y adaptabilidad climática.",
-      link: "#contact"
+      link: "/contacto"
     },
     {
       icon: <Compass size={28} />,
       title: "Proyectos Sostenibles",
       description: "Consultoría y construcción eco-eficiente con certificación LEED para proyectos sostenibles en Lima, optimizando recursos hídricos y materiales de bajo impacto.",
-      link: "#contact"
+      link: "/contacto"
     }
   ];
 
@@ -106,9 +107,9 @@ export default function Services() {
             <div className={styles.cardAccentLine} style={{ backgroundColor: index % 2 === 0 ? 'var(--color-primary-light)' : 'rgba(255, 255, 255, 0.65)' }}></div>
             <h3 className={styles.cardTitle}>{service.title}</h3>
             <p className={styles.cardDesc}>{service.description}</p>
-            <a href={service.link} className={styles.cardLink}>
+            <Link to={service.link} className={styles.cardLink}>
               Saber más <ArrowRight size={16} />
-            </a>
+            </Link>
           </GlassCard>
         ))}
       </div>

@@ -8,37 +8,37 @@ const trabajoItems = [
   {
     image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=900&h=1200',
     label: 'Ingeniería en Obra',
-    link: '#contact',
+    link: '/contacto',
     alt: 'Ingeniero revisando planos en obra con casco'
   },
   {
     image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=900&h=1200',
     label: 'Supervisión de Estructuras',
-    link: '#contact',
+    link: '/contacto',
     alt: 'Supervisor inspeccionando la estructura en obra'
   },
   {
     image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=900&h=1200',
     label: 'Nuestro Equipo en Obra',
-    link: '#contact',
+    link: '/contacto',
     alt: 'Cuadrilla de trabajadores de construcción con cascos'
   },
   {
     image: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&q=80&w=900&h=1200',
     label: 'Seguridad Primero',
-    link: '#contact',
+    link: '/contacto',
     alt: 'Casco de seguridad sobre concreto en obra'
   },
   {
     image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=900&h=1200',
     label: 'Control de Calidad',
-    link: '#contact',
+    link: '/contacto',
     alt: 'Ingeniera supervisando avance con tablet en obra'
   },
   {
     image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=900&h=1200',
     label: 'Precisión en Cada Detalle',
-    link: '#contact',
+    link: '/contacto',
     alt: 'Trabajador de construcción realizando tareas de precisión'
   }
 ];

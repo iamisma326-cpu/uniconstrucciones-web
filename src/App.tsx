@@ -1,40 +1,33 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/Header';
-import Hero from './components/Hero';
-import About from './components/About';
-import Services from './components/Services';
-import Gallery from './components/Gallery';
-import Portfolio from './components/Portfolio';
-import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
+import Home from './pages/Home';
+import AboutPage from './pages/AboutPage';
+import ServicesPage from './pages/ServicesPage';
+import WorkPage from './pages/WorkPage';
+import ContactPage from './pages/ContactPage';
 
 export default function App() {
   return (
-    <div id="app-root">
-      {/* 1. Fixed Header Navigation */}
-      <Header />
+    <BrowserRouter>
+      <ScrollToTop />
+      <div id="app-root">
+        <Header />
 
-      <main>
-        {/* 2. Full-screen Hero Section with 3D House */}
-        <Hero />
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/nosotros" element={<AboutPage />} />
+            <Route path="/servicios" element={<ServicesPage />} />
+            <Route path="/trabajo" element={<WorkPage />} />
+            <Route path="/contacto" element={<ContactPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
 
-        {/* 3. About Us with stats counters and simpleParallax */}
-        <About />
-
-        {/* 4. Services Grid with 200ms Stagger animations */}
-        <Services />
-
-        {/* 4b. Gallery of our team at work */}
-        <Gallery />
-
-        {/* 5. Company values with circular gallery */}
-        <Portfolio />
-
-        {/* 7. Contact Form with full frontend validations */}
-        <Contact />
-      </main>
-
-      {/* 8. Modern Footer */}
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </BrowserRouter>
   );
 }

@@ -31,6 +31,7 @@ interface StaggeredMenuProps {
   closeOnClickAway?: boolean;
   onMenuOpen?: () => void;
   onMenuClose?: () => void;
+  onNavigate?: (link: string) => void;
 }
 
 export const StaggeredMenu = ({
@@ -50,7 +51,8 @@ export const StaggeredMenu = ({
   isFixed = false,
   closeOnClickAway = true,
   onMenuOpen,
-  onMenuClose
+  onMenuClose,
+  onNavigate
 }: StaggeredMenuProps) => {
   const [open, setOpen] = useState(false);
   const openRef = useRef(false);
@@ -453,8 +455,12 @@ export const StaggeredMenu = ({
                     aria-label={it.ariaLabel}
                     data-index={idx + 1}
                     onClick={(e) => {
-                      // Close the menu when navigating to an in-page anchor
-                      if (it.link && it.link.startsWith('#')) {
+                      if (onNavigate && it.link) {
+                        e.preventDefault();
+                        closeMenu();
+                        onNavigate(it.link);
+                      } else if (it.link && it.link.startsWith('#')) {
+                        // Close the menu when navigating to an in-page anchor
                         window.setTimeout(closeMenu, 60);
                       } else {
                         e.preventDefault();

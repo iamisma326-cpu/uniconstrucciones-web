@@ -44,7 +44,6 @@ export default function Footer() {
             <li><Link to="/nosotros" className={styles.link}>Sobre Nosotros</Link></li>
             <li><Link to="/servicios" className={styles.link}>Servicios</Link></li>
             <li><Link to="/trabajo" className={styles.link}>Trabajo</Link></li>
-            <li><Link to="/nosotros#valores" className={styles.link}>Valores</Link></li>
             <li><Link to="/contacto" className={styles.link}>Contacto</Link></li>
           </ul>
         </div>

@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { animate, createTimeline, stagger } from 'animejs';
-import { ArrowRight, Compass, ShieldCheck } from 'lucide-react';
-import House3D from './3d/House3D';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 import SplitText from './animations/SplitText';
 import GradientWaves from './animations/GradientWaves';
 import styles from '../styles/Hero.module.css';
@@ -155,13 +154,6 @@ export default function Hero() {
             <a href="#about" className={styles.btnSecondary}>
               Nuestra Historia
             </a>
-          </div>
-        </div>
-        <div className={styles.canvasContainer}>
-          <House3D />
-          <div className={styles.instructionBadge}>
-            <span className={styles.pulse}></span>
-            <Compass size={14} /> Arrastra para girar en 3D
           </div>
         </div>
       </div>

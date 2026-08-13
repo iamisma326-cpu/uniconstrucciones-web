@@ -1,0 +1,88 @@
+.gallery {
+  background-color: #F3F3F3;
+  background-image: linear-gradient(rgba(243, 243, 243, 0.95), rgba(243, 243, 243, 0.98)), url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.header {
+  max-width: 700px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background-color: rgba(128, 0, 32, 0.08);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 50px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 400;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.galleryWrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.galleryHint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 28px;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  max-width: 640px;
+}
+
+.galleryHint svg {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* Responsive styles — following the shared breakpoint system */
+@media (max-width: 1024px) {
+  .header {
+    margin-bottom: 44px;
+  }
+}
+
+@media (max-width: 768px) {
+  .galleryHint {
+    font-size: 0.78rem;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .galleryHint {
+    flex-direction: column;
+  }
+  .title {
+    font-size: 1.9rem;
+  }
+}

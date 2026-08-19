@@ -44,7 +44,7 @@ export default function Header() {
         <Link to="/" className={styles.logo}>
           <img src="/imgs/logo.png" alt="Logo de Uniconstrucciones" className={styles.logoImg} width={44} height={44} draggable={false} />
           <span className={styles.logoText}>
-            UNI<ShinyText text="CONSTRUCCIONES" className={styles.logoAccent} speed={2.5} color={isScrolled ? '#F3F3F3' : '#800020'} shineColor={isScrolled ? '#FFFFFF' : '#A63A52'} spread={120} delay={0.8} />
+            UNI<ShinyText text="CONSTRUCCIONES" className={styles.logoAccent} speed={2.5} color="#800020" shineColor="#A63A52" spread={120} delay={0.8} />
           </span>
         </Link>
 

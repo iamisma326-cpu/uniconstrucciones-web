@@ -163,7 +163,7 @@
   font-family: var(--font-title);
   font-weight: 700;
   font-size: 1.4rem;
-  color: #FFFFFF;
+  color: var(--color-primary);
   transition: color 0.3s ease;
 }
 
@@ -178,12 +178,12 @@
 
 .menuLogoText {
   letter-spacing: -0.5px;
-  color: #FFFFFF;
+  color: var(--color-primary);
   transition: color 0.3s ease;
 }
 
 .menuLogoAccent {
-  color: #FFFFFF;
+  color: var(--color-primary-dark);
   transition: color 0.3s ease;
 }
 

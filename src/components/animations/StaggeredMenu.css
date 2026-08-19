@@ -350,7 +350,7 @@
   .sm-toggle {
     gap: 0;
     padding: 10px;
-    color: #222222;
+    color: #222222 !important;
   }
 
   .staggered-menu-header {
@@ -371,8 +371,12 @@
   }
 
   .sm-icon-line {
-    height: 3px;
-    background: #222222;
+    height: 3px !important;
+    background: #222222 !important;
+  }
+
+  .sm-icon {
+    color: #222222 !important;
   }
 }
 

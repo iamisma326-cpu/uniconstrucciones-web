@@ -6,40 +6,40 @@ import styles from '../styles/Gallery.module.css';
 
 const trabajoItems = [
   {
-    image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=900&h=1200',
-    label: 'Ingeniería en Obra',
+    image: '/imgs/obra-1.jpeg',
+    label: 'Acabados y Terminaciones',
     link: '/contacto',
-    alt: 'Ingeniero revisando planos en obra con casco'
+    alt: 'Trabajador realizando acabados en pared'
   },
   {
-    image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=900&h=1200',
-    label: 'Supervisión de Estructuras',
+    image: '/imgs/obra-2.jpeg',
+    label: 'Instalaciones en Obra',
     link: '/contacto',
-    alt: 'Supervisor inspeccionando la estructura en obra'
+    alt: 'Equipo trabajando en instalaciones de construcción'
   },
   {
-    image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=900&h=1200',
-    label: 'Nuestro Equipo en Obra',
+    image: '/imgs/obra-3.jpeg',
+    label: 'Trabajo en Equipo',
     link: '/contacto',
-    alt: 'Cuadrilla de trabajadores de construcción con cascos'
+    alt: 'Cuadrilla coordinando tareas en obra'
   },
   {
-    image: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&q=80&w=900&h=1200',
-    label: 'Seguridad Primero',
+    image: '/imgs/obra-4.png',
+    label: ' Supervisión Técnica',
     link: '/contacto',
-    alt: 'Casco de seguridad sobre concreto en obra'
+    alt: 'Ingeniero supervisando avance de obra'
   },
   {
-    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=900&h=1200',
-    label: 'Control de Calidad',
+    image: '/imgs/obra-5.png',
+    label: 'Estructuras y Framework',
     link: '/contacto',
-    alt: 'Ingeniera supervisando avance con tablet en obra'
+    alt: 'Construcción de estructura metálica'
   },
   {
-    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=900&h=1200',
-    label: 'Precisión en Cada Detalle',
+    image: '/imgs/obra-6.png',
+    label: 'Detalles de Calidad',
     link: '/contacto',
-    alt: 'Trabajador de construcción realizando tareas de precisión'
+    alt: 'Detalles de acabados de alta calidad en obra'
   }
 ];
 

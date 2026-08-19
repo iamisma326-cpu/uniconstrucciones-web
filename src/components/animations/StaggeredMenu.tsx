@@ -96,8 +96,8 @@ export const StaggeredMenu = ({
       if (preContainer) {
         gsap.set(preContainer, { xPercent: 0, opacity: 1 });
       }
-      gsap.set(plusH, { transformOrigin: '50% 50%', rotate: 0 });
-      gsap.set(plusV, { transformOrigin: '50% 50%', rotate: 90 });
+      gsap.set(plusH, { xPercent: -50, yPercent: -50, transformOrigin: '50% 50%', rotate: 0 });
+      gsap.set(plusV, { xPercent: -50, yPercent: -50, transformOrigin: '50% 50%', rotate: 90 });
       gsap.set(icon, { rotate: 0, transformOrigin: '50% 50%' });
       gsap.set(textInner, { yPercent: 0 });
       if (toggleBtnRef.current) gsap.set(toggleBtnRef.current, { color: menuButtonColor });
@@ -436,9 +436,9 @@ export const StaggeredMenu = ({
               ))}
             </span>
           </span>
-          <span ref={iconRef} className="sm-icon" aria-hidden="true">
-            <span ref={plusHRef} className="sm-icon-line" />
-            <span ref={plusVRef} className="sm-icon-line sm-icon-line-v" />
+          <span ref={iconRef} className="sm-icon" aria-hidden="true" style={{ color: '#222222' }}>
+            <span ref={plusHRef} className="sm-icon-line" style={{ backgroundColor: '#222222', position: 'absolute', left: '50%', top: '50%', width: '100%', height: '3px', borderRadius: '3px', transform: 'translate(-50%, -50%)' }} />
+            <span ref={plusVRef} className="sm-icon-line sm-icon-line-v" style={{ backgroundColor: '#222222', position: 'absolute', left: '50%', top: '50%', width: '100%', height: '3px', borderRadius: '3px', transform: 'translate(-50%, -50%) rotate(90deg)', transformOrigin: '50% 50%' }} />
           </span>
         </button>
       </header>

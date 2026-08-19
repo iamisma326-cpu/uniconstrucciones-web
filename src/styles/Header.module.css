@@ -18,41 +18,41 @@
 
 .scrolled {
   height: 75px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  background-color: rgba(34, 34, 34, 0.96); /* Carbón #222222 with smooth transparency */
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .scrolled .logo {
-  color: #FFFFFF;
+  color: var(--color-primary);
 }
 
 .scrolled .logoText {
-  color: #FFFFFF;
+  color: var(--color-primary);
 }
 
 .scrolled .logoAccent {
-  color: var(--color-secondary);
+  color: var(--color-secondary-dark);
 }
 
 .scrolled .navLink {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(34, 34, 34, 0.85);
 }
 
 .scrolled .navLink:hover {
-  color: var(--color-secondary);
+  color: var(--color-primary);
 }
 
 .scrolled .contactBtn {
-  background-color: #FFFFFF;
-  color: var(--color-primary-dark);
-  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.18);
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 15px rgba(128, 0, 32, 0.25);
 }
 
 .scrolled .contactBtn:hover {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-light);
   color: #FFFFFF;
   box-shadow: 0 6px 18px rgba(128, 0, 32, 0.35);
 }

@@ -354,9 +354,14 @@
   }
 
   .staggered-menu-header {
+    padding: 0.85em 1.25em;
     background: #FFFFFF;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.08);
     border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .staggered-menu-panel {
+    padding-top: 5em;
   }
 
   .sm-icon {

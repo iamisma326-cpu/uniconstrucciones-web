@@ -331,7 +331,7 @@
   opacity: var(--sm-num-opacity, 0);
 }
 
-/* On tablets/mobile the panel takes the full width */
+/* On tablets/mobile: hide text, keep only icon */
 @media (max-width: 1024px) {
   .staggered-menu-panel {
     width: 100%;
@@ -341,6 +341,25 @@
 
   .sm-prelayers {
     width: 100%;
+  }
+
+  .sm-toggle-textWrap {
+    display: none !important;
+  }
+
+  .sm-toggle {
+    gap: 0;
+    padding: 10px;
+  }
+
+  .sm-icon {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+  }
+
+  .sm-icon-line {
+    height: 2.5px;
   }
 }
 

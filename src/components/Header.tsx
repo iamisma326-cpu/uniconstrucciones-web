@@ -67,7 +67,7 @@ export default function Header() {
         socialItems={socialItems}
         displaySocials
         displayItemNumbering
-        menuButtonColor="#ffffff"
+        menuButtonColor="#222222"
         openMenuButtonColor="#800020"
         changeMenuColorOnOpen
         colors={['#FFFFFF', '#F3F3F3', '#A63A52', '#800020']}

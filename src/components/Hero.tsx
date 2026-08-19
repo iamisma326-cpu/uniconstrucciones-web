@@ -4,6 +4,7 @@ import { animate, createTimeline, stagger } from 'animejs';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import SplitText from './animations/SplitText';
 import GradientWaves from './animations/GradientWaves';
+import ErrorBoundary from './ErrorBoundary';
 import styles from '../styles/Hero.module.css';
 
 export default function Hero() {
@@ -58,6 +59,7 @@ export default function Hero() {
     <section className={styles.hero} id="hero">
       {/* Fondo de olas raymarched en bordó (GradientWaves) */}
       <div className={styles.waveBackground}>
+        <ErrorBoundary fallback={<div style={{width:'100%',height:'100%',background:'radial-gradient(120% 90% at 50% 100%, rgba(128, 0, 32, 0.5) 0%, rgba(34, 34, 34, 0.2) 55%, transparent 100%)'}} /> }>
         <GradientWaves
           horizonColor="#3A0010"
           waveColor="#800020"
@@ -80,6 +82,7 @@ export default function Hero() {
           grain={true}
           grainIntensity={0.04}
         />
+        </ErrorBoundary>
       </div>
       <div className={styles.videoOverlay}></div>
 

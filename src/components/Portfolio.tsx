@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X, ShieldCheck, BadgeCheck, ArrowRight, MousePointerClick } from 'lucide-react';
 import ScrollFloat from './animations/ScrollFloat';
 import CircularGallery from './animations/CircularGallery';
+import ErrorBoundary from './ErrorBoundary';
 import styles from '../styles/Portfolio.module.css';
 
 interface Spec {
@@ -367,6 +368,7 @@ export default function Portfolio() {
           <span>Desliza con la rueda del mouse o arrastra para explorar · Haz clic en un valor para conocerlo en detalle</span>
         </div>
         <div className={styles.galleryContainer}>
+          <ErrorBoundary fallback={<div style={{height:'100%',display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(128,0,32,0.05)',borderRadius:'16px',color:'var(--color-text-muted)',fontSize:'0.9rem'}}>Galería no disponible</div>}>
           <CircularGallery
             items={galleryItems}
             bend={1}
@@ -377,6 +379,7 @@ export default function Portfolio() {
             scrollSpeed={2}
             onSelect={handleGallerySelect}
           />
+          </ErrorBoundary>
         </div>
       </motion.div>
 

@@ -114,3 +114,10 @@ img {
     padding: 48px 14px;
   }
 }
+
+/* Disable background-attachment: fixed on mobile — causes jank and GPU overload */
+@media (max-width: 768px) {
+  * {
+    background-attachment: scroll !important;
+  }
+}

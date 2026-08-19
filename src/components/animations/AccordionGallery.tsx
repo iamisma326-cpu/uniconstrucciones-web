@@ -5,6 +5,7 @@ import './AccordionGallery.css';
 
 interface AccordionItem {
   image: string;
+  fallback?: string;
   label: string;
   link?: string;
   alt?: string;
@@ -247,7 +248,7 @@ const AccordionGallery = ({
                   mediaRefs.current[i] = el as HTMLElement | null;
                 }}
               >
-                <img src={item.image} alt={item.alt || item.label || ''} draggable="false" />
+                <img src={item.image} alt={item.alt || item.label || ''} draggable="false" loading="lazy" onError={(e) => { if (item.fallback) (e.target as HTMLImageElement).src = item.fallback; }} />
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />
             </span>

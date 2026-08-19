@@ -1,12 +1,32 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
-import Home from './pages/Home';
-import AboutPage from './pages/AboutPage';
-import ServicesPage from './pages/ServicesPage';
-import WorkPage from './pages/WorkPage';
-import ContactPage from './pages/ContactPage';
+
+// Lazy-loaded pages — each becomes its own chunk
+const Home = lazy(() => import('./pages/Home'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const WorkPage = lazy(() => import('./pages/WorkPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+
+// Loading fallback — minimal, avoids layout shift
+function PageLoader() {
+  return (
+    <div style={{
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: '60vh',
+      fontFamily: 'var(--font-body)',
+      color: 'var(--color-text-muted)',
+      fontSize: '0.95rem'
+    }}>
+      <span>Cargando…</span>
+    </div>
+  );
+}
 
 export default function App() {
   return (
@@ -16,14 +36,16 @@ export default function App() {
         <Header />
 
         <main>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/nosotros" element={<AboutPage />} />
-            <Route path="/servicios" element={<ServicesPage />} />
-            <Route path="/trabajo" element={<WorkPage />} />
-            <Route path="/contacto" element={<ContactPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/nosotros" element={<AboutPage />} />
+              <Route path="/servicios" element={<ServicesPage />} />
+              <Route path="/trabajo" element={<WorkPage />} />
+              <Route path="/contacto" element={<ContactPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
         </main>
 
         <Footer />

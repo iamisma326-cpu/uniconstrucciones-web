@@ -51,6 +51,10 @@ const SplitText = ({
   const onCompleteRef = useRef(onLetterAnimationComplete);
   const [fontsLoaded, setFontsLoaded] = useState(false);
 
+  // On mobile, use 'words' instead of 'chars' to reduce DOM nodes
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const effectiveSplitType = isMobile && splitType === 'chars' ? 'words' : splitType;
+
   // Keep callback ref updated
   useEffect(() => {
     onCompleteRef.current = onLetterAnimationComplete;
@@ -96,16 +100,16 @@ const SplitText = ({
 
       let targets: gsap.TweenTarget;
       const assignTargets = (self: GSAPSplitText) => {
-        if (splitType.includes('chars') && self.chars.length) targets = self.chars;
-        if (!targets && splitType.includes('words') && self.words.length) targets = self.words;
-        if (!targets && splitType.includes('lines') && self.lines.length) targets = self.lines;
+        if (effectiveSplitType.includes('chars') && self.chars.length) targets = self.chars;
+        if (!targets && effectiveSplitType.includes('words') && self.words.length) targets = self.words;
+        if (!targets && effectiveSplitType.includes('lines') && self.lines.length) targets = self.lines;
         if (!targets) targets = self.chars || self.words || self.lines;
       };
 
       const splitInstance = new GSAPSplitText(el, {
-        type: splitType,
+        type: effectiveSplitType,
         smartWrap: true,
-        autoSplit: splitType === 'lines',
+        autoSplit: effectiveSplitType === 'lines',
         linesClass: 'split-line',
         wordsClass: 'split-word',
         charsClass: 'split-char',

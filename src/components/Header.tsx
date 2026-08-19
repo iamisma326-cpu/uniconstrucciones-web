@@ -42,7 +42,7 @@ export default function Header() {
       {/* Desktop header (> 1024px): horizontal nav */}
       <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`} id="main-header">
         <Link to="/" className={styles.logo}>
-          <img src="/imgs/logo.png" alt="Logo de Uniconstrucciones" className={styles.logoImg} width={44} height={44} draggable={false} />
+          <img src="/imgs/logo.webp" alt="Logo de Uniconstrucciones" className={styles.logoImg} width={44} height={44} draggable={false} onError={(e) => { (e.target as HTMLImageElement).src = '/imgs/logo.png'; }} />
           <span className={styles.logoText}>
             UNI<ShinyText text="CONSTRUCCIONES" className={styles.logoAccent} speed={2.5} color="#800020" shineColor="#A63A52" spread={120} delay={0.8} />
           </span>
@@ -76,7 +76,7 @@ export default function Header() {
         onNavigate={(link) => navigate(link)}
         logo={
           <div className={styles.menuLogo}>
-            <img src="/imgs/logo.png" alt="Logo de Uniconstrucciones" className={styles.menuLogoImg} width={44} height={44} draggable={false} />
+            <img src="/imgs/logo.webp" alt="Logo de Uniconstrucciones" className={styles.menuLogoImg} width={44} height={44} draggable={false} onError={(e) => { (e.target as HTMLImageElement).src = '/imgs/logo.png'; }} />
             <span className={styles.menuLogoText}>
               UNI<span className={styles.menuLogoAccent}>CONSTRUCCIONES</span>
             </span>

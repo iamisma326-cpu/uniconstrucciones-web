@@ -1,6 +1,6 @@
 import { Camera, Mesh, Plane, Program, Renderer, Texture, Transform } from 'ogl';
 import type { OGLRenderingContext } from 'ogl';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import './CircularGallery.css';
 
@@ -756,6 +756,71 @@ class App {
   }
 }
 
+// Mobile fallback: horizontal scrollable card list (no WebGL)
+function MobileGallery({ items, textColor, borderRadius, onSelect }: { items: { image: string; text: string }[]; textColor: string; borderRadius: number; onSelect?: (index: number) => void }) {
+  return (
+    <div style={{
+      display: 'flex',
+      gap: '12px',
+      overflowX: 'auto',
+      scrollSnapType: 'x mandatory',
+      WebkitOverflowScrolling: 'touch',
+      padding: '16px 12px',
+      height: '100%',
+      alignItems: 'center',
+    }}>
+      {items.map((item, i) => (
+        <div
+          key={i}
+          onClick={() => onSelect?.(i)}
+          style={{
+            flex: '0 0 260px',
+            height: '340px',
+            borderRadius: `${borderRadius * 100}px`,
+            overflow: 'hidden',
+            position: 'relative',
+            scrollSnapAlign: 'center',
+            cursor: 'pointer',
+            boxShadow: '0 8px 24px rgba(0,0,0,0.25)',
+          }}
+        >
+          <img
+            src={item.image}
+            alt={item.text}
+            loading="lazy"
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+          <span style={{
+            position: 'absolute',
+            bottom: '16px',
+            left: '16px',
+            color: textColor,
+            fontWeight: 700,
+            fontSize: '1rem',
+            textShadow: '0 2px 8px rgba(0,0,0,0.6)',
+            letterSpacing: '0.01em',
+          }}>
+            {item.text}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function useIsMobile(breakpoint = 768) {
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' ? window.innerWidth < breakpoint : false
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, [breakpoint]);
+  return isMobile;
+}
+
 export default function CircularGallery({
   items,
   bend = 3,
@@ -768,6 +833,20 @@ export default function CircularGallery({
   onSelect
 }: CircularGalleryProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const isMobile = useIsMobile();
+
+  // Mobile: simple horizontal scroll cards — no WebGL, no GPU
+  if (isMobile) {
+    return (
+      <MobileGallery
+        items={(items || []).map((it: { image: string; text: string }) => ({ image: it.image, text: it.text }))}
+        textColor={textColor}
+        borderRadius={borderRadius}
+        onSelect={onSelect}
+      />
+    );
+  }
+
   useEffect(() => {
     if (!containerRef.current) return;
     let app: App | undefined;

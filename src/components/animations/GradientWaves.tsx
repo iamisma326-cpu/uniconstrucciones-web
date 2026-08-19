@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Mesh, Program, Renderer, Triangle } from 'ogl';
 
 import './GradientWaves.css';
@@ -160,6 +160,19 @@ interface GradientWavesCtx {
 
 const ctxMap = new WeakMap<HTMLElement, GradientWavesCtx>();
 
+function useIsMobile(breakpoint = 768) {
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' ? window.innerWidth < breakpoint : false
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, [breakpoint]);
+  return isMobile;
+}
+
 export default function GradientWaves({
   horizonColor = '#5227FF',
   waveColor = '#FF9FFC',
@@ -185,6 +198,22 @@ export default function GradientWaves({
 }: GradientWavesProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const enableMouseRef = useRef(mouseInteraction);
+  const isMobile = useIsMobile();
+
+  // Mobile: pure CSS gradient fallback — zero GPU cost
+  if (isMobile) {
+    return (
+      <div
+        className={`gradient-waves-container ${className}`.trim()}
+        style={{
+          background: `linear-gradient(180deg, ${horizonColor} 0%, ${waveColor} 50%, ${crestColor} 100%)`,
+          width: '100%',
+          height: '100%',
+          opacity,
+        }}
+      />
+    );
+  }
 
   useEffect(() => {
     const container = containerRef.current;

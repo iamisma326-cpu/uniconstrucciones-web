@@ -6,37 +6,43 @@ import styles from '../styles/Gallery.module.css';
 
 const trabajoItems = [
   {
-    image: '/imgs/obra-1.jpeg',
+    image: '/imgs/obra-1.webp',
+    fallback: '/imgs/obra-1.jpeg',
     label: 'Acabados y Terminaciones',
     link: '/contacto',
     alt: 'Trabajador realizando acabados en pared'
   },
   {
-    image: '/imgs/obra-2.jpeg',
+    image: '/imgs/obra-2.webp',
+    fallback: '/imgs/obra-2.jpeg',
     label: 'Instalaciones en Obra',
     link: '/contacto',
     alt: 'Equipo trabajando en instalaciones de construcción'
   },
   {
-    image: '/imgs/obra-3.jpeg',
+    image: '/imgs/obra-3.webp',
+    fallback: '/imgs/obra-3.jpeg',
     label: 'Trabajo en Equipo',
     link: '/contacto',
     alt: 'Cuadrilla coordinando tareas en obra'
   },
   {
-    image: '/imgs/obra-4.png',
-    label: ' Supervisión Técnica',
+    image: '/imgs/obra-4.webp',
+    fallback: '/imgs/obra-4.png',
+    label: 'Supervisión Técnica',
     link: '/contacto',
     alt: 'Ingeniero supervisando avance de obra'
   },
   {
-    image: '/imgs/obra-5.png',
+    image: '/imgs/obra-5.webp',
+    fallback: '/imgs/obra-5.png',
     label: 'Estructuras y Framework',
     link: '/contacto',
     alt: 'Construcción de estructura metálica'
   },
   {
-    image: '/imgs/obra-6.png',
+    image: '/imgs/obra-6.webp',
+    fallback: '/imgs/obra-6.png',
     label: 'Detalles de Calidad',
     link: '/contacto',
     alt: 'Detalles de acabados de alta calidad en obra'

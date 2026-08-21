@@ -155,7 +155,16 @@
 
 @media (max-width: 768px) {
   .valuesGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .valueItem {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  .valueIcon {
+    margin: 0 auto;
   }
   .statsRow {
     grid-template-columns: repeat(2, 1fr);
@@ -166,6 +175,16 @@
 @media (max-width: 480px) {
   .imageWrapper {
     height: 300px;
+  }
+  .valuesGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .valueTitle {
+    font-size: 0.95rem;
+  }
+  .valueDesc {
+    font-size: 0.8rem;
   }
   .statsRow {
     grid-template-columns: 1fr;

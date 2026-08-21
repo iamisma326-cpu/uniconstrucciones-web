@@ -2,7 +2,6 @@ import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { GraduationCap, Landmark, Briefcase, BadgeCheck, ArrowRight } from 'lucide-react';
-import ProfileCard from './animations/ProfileCard';
 import ScrollFloat from './animations/ScrollFloat';
 import styles from '../styles/LeaderSection.module.css';
 
@@ -88,20 +87,14 @@ export default function LeaderSection() {
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            <ProfileCard
-              name=""
-              title=""
-              handle=""
-              status=""
-              contactText="Contáctanos"
-              avatarUrl={LEADER.photo}
-              showUserInfo={false}
-              enableTilt={false}
-              enableMobileTilt={false}
-              onContactClick={handleContactClick}
-              behindGlowEnabled={false}
-              className="pc-card-wrapper--leader"
-            />
+            <div className={styles.leaderPhoto}>
+              <img
+                src={LEADER.photo}
+                alt="Gerente General de Uniconstrucciones"
+                className={styles.leaderImg}
+                loading="lazy"
+              />
+            </div>
           </motion.div>
 
           <motion.div

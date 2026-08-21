@@ -180,71 +180,21 @@
   transform: translateX(4px);
 }
 
-/* Hide ProfileCard text overlays — only show the image */
-:global(.pc-card-wrapper--leader) .pc-details {
-  display: none !important;
-}
-
-:global(.pc-card-wrapper--leader) .pc-user-info {
-  display: none !important;
-}
-
-:global(.pc-card-wrapper--leader) .pc-content:not(.pc-avatar-content) {
-  display: none !important;
-}
-
-/* Remove ALL visual effects — clean image only */
-:global(.pc-card-wrapper--leader) .pc-behind,
-:global(.pc-card-wrapper--leader) .pc-shine,
-:global(.pc-card-wrapper--leader) .pc-glare,
-:global(.pc-card-wrapper--leader) .pc-shine::before,
-:global(.pc-card-wrapper--leader) .pc-shine::after {
-  display: none !important;
-  opacity: 0 !important;
-  background: none !important;
-  animation: none !important;
-}
-
-:global(.pc-card-wrapper--leader) .pc-inside {
-  background: transparent !important;
-  background-image: none !important;
-  animation: none !important;
-}
-
-:global(.pc-card-wrapper--leader) .pc-card {
-  background: transparent !important;
-  background-image: none !important;
-  box-shadow: none !important;
-  border-radius: 16px !important;
+/* Leader photo — clean, no effects */
+.leaderPhoto {
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 0.75;
+  border-radius: 20px;
   overflow: hidden;
-  animation: none !important;
-  background-blend-mode: normal !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
 
-:global(.pc-card-wrapper--leader) .pc-card:hover {
-  transform: none !important;
-}
-
-:global(.pc-card-wrapper--leader) .pc-avatar-content {
-  mix-blend-mode: normal !important;
-  transform: none !important;
-  filter: none !important;
-}
-
-:global(.pc-card-wrapper--leader) .pc-avatar-content .avatar {
-  position: relative !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  transform: none !important;
-  bottom: auto !important;
-  left: auto !important;
-  filter: none !important;
-}
-
-:global(.pc-card-wrapper--leader) {
-  --card-opacity: 0 !important;
-  --behind-glow-size: 0% !important;
+.leaderImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Responsive — following the shared breakpoint system */

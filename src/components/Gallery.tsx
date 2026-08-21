@@ -8,44 +8,44 @@ const trabajoItems = [
   {
     image: '/imgs/obra-1.webp',
     fallback: '/imgs/obra-1.jpeg',
-    label: 'Acabados y Terminaciones',
+    label: 'Escaleras y Acabados',
     link: '/contacto',
-    alt: 'Trabajador realizando acabados en pared'
+    alt: 'Operario nivelando peldaños de escalera en obra'
   },
   {
     image: '/imgs/obra-2.webp',
     fallback: '/imgs/obra-2.jpeg',
-    label: 'Instalaciones en Obra',
+    label: 'Instalación de Cerámica',
     link: '/contacto',
-    alt: 'Equipo trabajando en instalaciones de construcción'
+    alt: 'Trabajador colocando azulejos en pared'
   },
   {
     image: '/imgs/obra-3.webp',
     fallback: '/imgs/obra-3.jpeg',
-    label: 'Trabajo en Equipo',
+    label: 'Acabados en Pared',
     link: '/contacto',
-    alt: 'Cuadrilla coordinando tareas en obra'
+    alt: 'Albañil aplicando friso en pared interior'
   },
   {
     image: '/imgs/obra-4.webp',
-    fallback: '/imgs/obra-4.png',
-    label: 'Supervisión Técnica',
+    fallback: '/imgs/obra-4.jpeg',
+    label: 'Pisos y Porcelanatos',
     link: '/contacto',
-    alt: 'Ingeniero supervisando avance de obra'
+    alt: 'Operario instalando piso de porcelanato'
   },
   {
     image: '/imgs/obra-5.webp',
-    fallback: '/imgs/obra-5.png',
-    label: 'Estructuras y Framework',
+    fallback: '/imgs/obra-5.jpeg',
+    label: 'Demolición y Estructura',
     link: '/contacto',
-    alt: 'Construcción de estructura metálica'
+    alt: 'Trabajador con martillo demoledor en escalera de concreto'
   },
   {
     image: '/imgs/obra-6.webp',
-    fallback: '/imgs/obra-6.png',
-    label: 'Detalles de Calidad',
+    fallback: '/imgs/obra-6.jpeg',
+    label: 'Proyectos en Marcha',
     link: '/contacto',
-    alt: 'Detalles de acabados de alta calidad en obra'
+    alt: 'Vista general de obra en ejecución'
   }
 ];
 

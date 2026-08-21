@@ -13,7 +13,8 @@ const LEADER = {
   handle: 'Ing. Civil',
   status: 'Colegiado CIP · Lima, Perú',
   university: '[Universidad]',
-  years: '[X]'
+  years: '[X]',
+  photo: '/imgs/leader.webp'
 };
 
 const credentials = [
@@ -93,7 +94,7 @@ export default function LeaderSection() {
               handle={LEADER.handle}
               status={LEADER.status}
               contactText="Contáctanos"
-              avatarUrl="/imgs/leader-placeholder.svg"
+              avatarUrl={LEADER.photo}
               showUserInfo
               enableTilt
               enableMobileTilt={false}

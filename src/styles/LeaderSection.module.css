@@ -180,6 +180,19 @@
   transform: translateX(4px);
 }
 
+/* Hide ProfileCard text overlays — only show the image */
+:global(.pc-card-wrapper--leader) .pc-details {
+  display: none !important;
+}
+
+:global(.pc-card-wrapper--leader) .pc-user-info {
+  display: none !important;
+}
+
+:global(.pc-card-wrapper--leader) .pc-content:not(.pc-avatar-content) {
+  display: none !important;
+}
+
 /* Responsive — following the shared breakpoint system */
 @media (max-width: 1024px) {
   .grid {

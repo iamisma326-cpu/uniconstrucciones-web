@@ -89,13 +89,13 @@ export default function LeaderSection() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
             <ProfileCard
-              name={LEADER.name}
-              title={LEADER.title}
-              handle={LEADER.handle}
-              status={LEADER.status}
+              name=""
+              title=""
+              handle=""
+              status=""
               contactText="Contáctanos"
               avatarUrl={LEADER.photo}
-              showUserInfo
+              showUserInfo={false}
               enableTilt
               enableMobileTilt={false}
               onContactClick={handleContactClick}

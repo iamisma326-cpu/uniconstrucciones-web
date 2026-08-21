@@ -193,6 +193,46 @@
   display: none !important;
 }
 
+/* Remove all visual effects — clean image only */
+:global(.pc-card-wrapper--leader) .pc-behind {
+  display: none !important;
+}
+
+:global(.pc-card-wrapper--leader) .pc-shine {
+  display: none !important;
+}
+
+:global(.pc-card-wrapper--leader) .pc-glare {
+  display: none !important;
+}
+
+:global(.pc-card-wrapper--leader) .pc-inside {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+:global(.pc-card-wrapper--leader) .pc-card {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+:global(.pc-card-wrapper--leader) .pc-avatar-content {
+  mix-blend-mode: normal !important;
+  transform: none !important;
+}
+
+:global(.pc-card-wrapper--leader) .pc-avatar-content .avatar {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transform: none !important;
+  bottom: auto !important;
+  left: auto !important;
+}
+
 /* Responsive — following the shared breakpoint system */
 @media (max-width: 1024px) {
   .grid {

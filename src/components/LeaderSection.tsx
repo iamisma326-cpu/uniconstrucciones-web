@@ -96,11 +96,10 @@ export default function LeaderSection() {
               contactText="Contáctanos"
               avatarUrl={LEADER.photo}
               showUserInfo={false}
-              enableTilt
+              enableTilt={false}
               enableMobileTilt={false}
               onContactClick={handleContactClick}
-              behindGlowColor="rgba(128, 0, 32, 0.6)"
-              behindGlowEnabled
+              behindGlowEnabled={false}
               className="pc-card-wrapper--leader"
             />
           </motion.div>

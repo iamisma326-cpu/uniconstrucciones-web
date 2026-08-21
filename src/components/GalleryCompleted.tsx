@@ -4,13 +4,17 @@ import ScrollFloat from './animations/ScrollFloat';
 import Masonry from './animations/Masonry';
 import styles from '../styles/GalleryCompleted.module.css';
 
+const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+
+const baseHeight = isMobile ? 200 : 400;
+
 const obrasItems = [
   {
     id: 'oc-1',
     img: '/imgs/obra-1.webp',
     fallback: '/imgs/obra-1.jpeg',
     url: '/imgs/obra-1.jpeg',
-    height: 450,
+    height: baseHeight + (isMobile ? 30 : 60),
     label: 'Escaleras y Acabados'
   },
   {
@@ -18,7 +22,7 @@ const obrasItems = [
     img: '/imgs/obra-2.webp',
     fallback: '/imgs/obra-2.jpeg',
     url: '/imgs/obra-2.jpeg',
-    height: 380,
+    height: baseHeight - (isMobile ? 10 : 0),
     label: 'Instalación de Cerámica'
   },
   {
@@ -26,7 +30,7 @@ const obrasItems = [
     img: '/imgs/obra-3.webp',
     fallback: '/imgs/obra-3.jpeg',
     url: '/imgs/obra-3.jpeg',
-    height: 420,
+    height: baseHeight + (isMobile ? 10 : 30),
     label: 'Acabados en Pared'
   },
   {
@@ -34,7 +38,7 @@ const obrasItems = [
     img: '/imgs/obra-4.webp',
     fallback: '/imgs/obra-4.jpeg',
     url: '/imgs/obra-4.jpeg',
-    height: 350,
+    height: baseHeight - (isMobile ? 20 : 20),
     label: 'Pisos y Porcelanatos'
   },
   {
@@ -42,7 +46,7 @@ const obrasItems = [
     img: '/imgs/obra-5.webp',
     fallback: '/imgs/obra-5.jpeg',
     url: '/imgs/obra-5.jpeg',
-    height: 400,
+    height: baseHeight + (isMobile ? 20 : 40),
     label: 'Demolición y Estructura'
   },
   {
@@ -50,7 +54,7 @@ const obrasItems = [
     img: '/imgs/obra-6.webp',
     fallback: '/imgs/obra-6.jpeg',
     url: '/imgs/obra-6.jpeg',
-    height: 440,
+    height: baseHeight + (isMobile ? 40 : 70),
     label: 'Proyectos en Marcha'
   },
   {
@@ -58,7 +62,7 @@ const obrasItems = [
     img: '/imgs/obra-1.webp',
     fallback: '/imgs/obra-1.jpeg',
     url: '/imgs/obra-1.jpeg',
-    height: 360,
+    height: baseHeight - (isMobile ? 5 : 10),
     label: 'Trabajo en Altura'
   },
   {
@@ -66,7 +70,7 @@ const obrasItems = [
     img: '/imgs/obra-3.webp',
     fallback: '/imgs/obra-3.jpeg',
     url: '/imgs/obra-3.jpeg',
-    height: 480,
+    height: baseHeight + (isMobile ? 50 : 90),
     label: 'Terminaciones de Calidad'
   },
   {
@@ -74,7 +78,7 @@ const obrasItems = [
     img: '/imgs/obra-5.webp',
     fallback: '/imgs/obra-5.jpeg',
     url: '/imgs/obra-5.jpeg',
-    height: 390,
+    height: baseHeight + (isMobile ? 15 : 25),
     label: 'Movimiento de Tierra'
   },
   {
@@ -82,7 +86,7 @@ const obrasItems = [
     img: '/imgs/obra-2.webp',
     fallback: '/imgs/obra-2.jpeg',
     url: '/imgs/obra-2.jpeg',
-    height: 410,
+    height: baseHeight + (isMobile ? 25 : 50),
     label: 'Instalaciones Sanitarias'
   }
 ];

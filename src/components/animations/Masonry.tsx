@@ -227,8 +227,18 @@ const Masonry = ({
     }
   };
 
+  // Calculate total height of the masonry grid
+  const totalHeight = useMemo(() => {
+    if (!grid.length) return 0;
+    return Math.max(...grid.map(item => item.y + item.h));
+  }, [grid]);
+
   return (
-    <div ref={containerRef} className="list">
+    <div
+      ref={containerRef}
+      className="list"
+      style={{ height: totalHeight ? `${totalHeight}px` : undefined }}
+    >
       {grid.map(item => (
         <div
           key={item.id}

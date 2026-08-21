@@ -1,5 +1,6 @@
 import useSEO from '../hooks/useSEO';
 import Gallery from '../components/Gallery';
+import GalleryCompleted from '../components/GalleryCompleted';
 
 export default function WorkPage() {
   useSEO({
@@ -11,5 +12,10 @@ export default function WorkPage() {
     canonical: 'https://uniconstrucciones.com/trabajo',
   });
 
-  return <Gallery />;
+  return (
+    <>
+      <Gallery />
+      <GalleryCompleted />
+    </>
+  );
 }

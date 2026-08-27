@@ -808,19 +808,6 @@ function MobileGallery({ items, textColor, borderRadius, onSelect }: { items: { 
   );
 }
 
-function useIsMobile(breakpoint = 768) {
-  const [isMobile, setIsMobile] = useState(
-    typeof window !== 'undefined' ? window.innerWidth < breakpoint : false
-  );
-  useEffect(() => {
-    const mq = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, [breakpoint]);
-  return isMobile;
-}
-
 export default function CircularGallery({
   items,
   bend = 3,
@@ -833,19 +820,6 @@ export default function CircularGallery({
   onSelect
 }: CircularGalleryProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const isMobile = useIsMobile();
-
-  // Mobile: simple horizontal scroll cards — no WebGL, no GPU
-  if (isMobile) {
-    return (
-      <MobileGallery
-        items={(items || []).map((it: { image: string; text: string }) => ({ image: it.image, text: it.text }))}
-        textColor={textColor}
-        borderRadius={borderRadius}
-        onSelect={onSelect}
-      />
-    );
-  }
 
   useEffect(() => {
     if (!containerRef.current) return;

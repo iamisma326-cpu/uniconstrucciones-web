@@ -158,13 +158,12 @@
     grid-template-columns: 1fr 1fr;
     gap: 16px;
   }
-  .valueItem {
-    flex-direction: column;
-    gap: 10px;
-    text-align: center;
-  }
+  /* En movil se mantiene la misma composicion que en desktop: icono a la
+     izquierda, texto a la derecha, en fila horizontal. Solo ajustamos el
+     tamano del icono si la pantalla lo requiere. */
   .valueIcon {
-    margin: 0 auto;
+    width: 38px;
+    height: 38px;
   }
   .statsRow {
     grid-template-columns: repeat(2, 1fr);
@@ -185,6 +184,10 @@
   }
   .valueDesc {
     font-size: 0.8rem;
+  }
+  .valueIcon {
+    width: 36px;
+    height: 36px;
   }
   .statsRow {
     grid-template-columns: 1fr;

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Mesh, Program, Renderer, Triangle } from 'ogl';
 
 import './GradientWaves.css';
@@ -160,19 +160,6 @@ interface GradientWavesCtx {
 
 const ctxMap = new WeakMap<HTMLElement, GradientWavesCtx>();
 
-function useIsMobile(breakpoint = 768) {
-  const [isMobile, setIsMobile] = useState(
-    typeof window !== 'undefined' ? window.innerWidth < breakpoint : false
-  );
-  useEffect(() => {
-    const mq = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, [breakpoint]);
-  return isMobile;
-}
-
 export default function GradientWaves({
   horizonColor = '#5227FF',
   waveColor = '#FF9FFC',
@@ -198,22 +185,6 @@ export default function GradientWaves({
 }: GradientWavesProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const enableMouseRef = useRef(mouseInteraction);
-  const isMobile = useIsMobile();
-
-  // Mobile: pure CSS gradient fallback — zero GPU cost
-  if (isMobile) {
-    return (
-      <div
-        className={`gradient-waves-container ${className}`.trim()}
-        style={{
-          background: `linear-gradient(180deg, ${horizonColor} 0%, ${waveColor} 50%, ${crestColor} 100%)`,
-          width: '100%',
-          height: '100%',
-          opacity,
-        }}
-      />
-    );
-  }
 
   useEffect(() => {
     const container = containerRef.current;
@@ -224,7 +195,12 @@ export default function GradientWaves({
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
-      dpr: Math.min(window.devicePixelRatio || 1, 2),
+      // Cap DPR en 1.5 en pantallas chicas: el raymarched shader es caro y
+      // un DPR=2/3 en móvil recalienta sin un beneficio visual perceptible.
+      dpr: Math.min(
+        window.devicePixelRatio || 1,
+        typeof window !== 'undefined' && window.innerWidth < 768 ? 1.5 : 2,
+      ),
     });
 
     const gl = renderer.gl;

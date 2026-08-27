@@ -38,7 +38,6 @@ export default function BrandTypewriter({
       const t = window.setTimeout(() => onCompleteRef.current?.(), endHold);
       return () => window.clearTimeout(t);
     }
-    // Primera letra tras la pausa inicial; el resto con un leve jitter humano.
     const delay = count === 0 ? startDelay : charDelay + Math.random() * 40;
     const t = window.setTimeout(() => setCount((c) => c + 1), delay);
     return () => window.clearTimeout(t);

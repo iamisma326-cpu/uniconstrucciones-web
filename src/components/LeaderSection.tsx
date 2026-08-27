@@ -7,7 +7,7 @@ import styles from '../styles/LeaderSection.module.css';
 
 // ⚠️ DATOS DEL LÍDER — reemplaza los placeholders cuando tengas la información real
 const LEADER = {
-  name: '[Nombre del Gerente General]',
+  name: 'Jaime Vidal',
   title: 'Gerente General · Ingeniero Civil',
   handle: 'Ing. Civil',
   university: 'Universidad Nacional Federico Villarreal(UNFV)',

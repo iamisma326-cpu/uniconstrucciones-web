@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { GraduationCap, Landmark, Briefcase, BadgeCheck, ArrowRight } from 'lucide-react';
+import { GraduationCap, Landmark, Briefcase, ArrowRight } from 'lucide-react';
 import ScrollFloat from './animations/ScrollFloat';
 import styles from '../styles/LeaderSection.module.css';
 
@@ -10,8 +10,7 @@ const LEADER = {
   name: '[Nombre del Gerente General]',
   title: 'Gerente General · Ingeniero Civil',
   handle: 'Ing. Civil',
-  status: 'Colegiado CIP · Lima, Perú',
-  university: '[Universidad]',
+  university: 'Universidad Nacional Federico Villarreal(UNFV)',
   years: '[X]',
   photo: '/imgs/leader.webp'
 };
@@ -31,11 +30,6 @@ const credentials = [
     icon: Briefcase,
     label: 'Experiencia',
     value: `${LEADER.years}+ años liderando obras`
-  },
-  {
-    icon: BadgeCheck,
-    label: 'Colegiación',
-    value: 'Colegiado · CIP'
   }
 ];
 
@@ -107,7 +101,7 @@ export default function LeaderSection() {
             <h3 className={styles.name}>{LEADER.name}</h3>
             <p className={styles.role}>{LEADER.title}</p>
             <p className={styles.bio}>
-              Nuestro gerente general es un ingeniero civil titulado y colegiado, graduado de {LEADER.university},
+              Nuestro gerente general es un ingeniero civil titulado, graduado de {LEADER.university},
               con más de {LEADER.years} años de experiencia liderando proyectos de construcción en Lima y el Perú.
               Su visión combina el rigor técnico con un liderazgo cercano: supervisa personalmente cada obra,
               promueve una cultura de seguridad en todos los frentes y exige los más altos estándares de calidad

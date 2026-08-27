@@ -2,31 +2,40 @@
   display: inline-block;
   position: relative;
   white-space: nowrap;
+  /* Neutraliza el line-height del padre para que el caret y el texto vivo
+     queden alineados con la línea base del nav, sin ascender ni descender. */
+  line-height: 1.1;
+  vertical-align: middle;
 }
 
-/* Copia invisible del texto completo: reserva el ancho final para que el nav
-   no se desplace mientras se escribe. */
+/* Sizer invisible: define el ancho final del contenedor para que el nav
+   no se desplace mientras se escribe. La fuente debe coincidir con el live
+   para que el ancho reservado sea exacto. */
 .brand-typewriter-sizer {
   display: inline-block;
   visibility: hidden;
+  pointer-events: none;
 }
 
-/* Texto en escritura, superpuesto a la copia invisible. */
+/* Texto en escritura, superpuesto al sizer. */
 .brand-typewriter-live {
   position: absolute;
   top: 0;
   left: 0;
+  display: inline-block;
   white-space: nowrap;
 }
 
 .brand-typewriter-caret {
   display: inline-block;
   width: 2px;
-  height: 1em;
+  height: 0.95em;
   margin-left: 2px;
   border-radius: 1px;
   background-color: currentColor;
   animation: brand-caret-blink 0.9s steps(1, end) infinite;
+  /* El caret se alinea con la base del texto, no con el techo. */
+  vertical-align: text-bottom;
 }
 
 @keyframes brand-caret-blink {

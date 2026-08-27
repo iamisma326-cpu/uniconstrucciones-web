@@ -1,0 +1,46 @@
+.brand-typewriter {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+}
+
+/* Copia invisible del texto completo: reserva el ancho final para que el nav
+   no se desplace mientras se escribe. */
+.brand-typewriter-sizer {
+  display: inline-block;
+  visibility: hidden;
+}
+
+/* Texto en escritura, superpuesto a la copia invisible. */
+.brand-typewriter-live {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+}
+
+.brand-typewriter-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  border-radius: 1px;
+  background-color: currentColor;
+  animation: brand-caret-blink 0.9s steps(1, end) infinite;
+}
+
+@keyframes brand-caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-typewriter-caret {
+    animation: none;
+  }
+}

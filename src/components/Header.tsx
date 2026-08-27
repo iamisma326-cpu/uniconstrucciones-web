@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { PhoneCall } from 'lucide-react';
 import ShinyText from './animations/ShinyText';
 import StaggeredMenu from './animations/StaggeredMenu';
@@ -21,25 +21,45 @@ const socialItems = [
   { label: 'Twitter', link: 'https://twitter.com' }
 ];
 
-// La animación de escritura se reproduce una vez por cada carga real de la
-// página principal ("/"). Un F5 recarga el módulo, vuelve a evaluar esta
-// expresión y se re-anima. La navegación SPA entre rutas no recarga el módulo
-// ni remonta el Header, así que la animación no se repite. También se omite
-// si el usuario prefiere movimiento reducido.
-const brandIntroEligible =
-  typeof window !== 'undefined' &&
-  window.location.pathname === '/' &&
-  !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Devuelve true solo si el usuario NO ha pedido movimiento reducido. La
+// evaluación se hace en cada render (no a nivel de módulo) para que el cambio
+// de la preferencia del sistema se respete sin recargar.
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  // Estado único compartido por las dos instancias del typewriter (desktop y
-  // móvil): cuando una termina, ambas pasan al modo "estático" en el mismo
-  // render, evitando parpadeos.
-  const [brandIntroDone, setBrandIntroDone] = useState(!brandIntroEligible);
+  const location = useLocation();
   const navigate = useNavigate();
+  // Token que se incrementa en cada entrada a "/". Lo usamos como `key` del
+  // BrandTypewriter para forzar su remontaje y reiniciar la animación de
+  // escritura desde cero, sin necesidad de que el Header se desmonte.
+  const [homeEntryToken, setHomeEntryToken] = useState(0);
+  // Estado compartido por las dos instancias del typewriter (desktop y menú
+  // móvil): arranca en `true` cuando la ruta actual no es "/" (no hay
+  // animación) o cuando el usuario prefiere movimiento reducido.
+  const [brandIntroDone, setBrandIntroDone] = useState(
+    () => typeof window === 'undefined' || window.location.pathname !== '/' || prefersReducedMotion()
+  );
   // Evita que las dos instancias llamen onComplete dos veces (idempotente).
-  const completedRef = useRef(!brandIntroEligible);
+  const completedRef = useRef(!brandIntroDone);
+
+  // Cada vez que el usuario entra a la página principal (pathname "/"),
+  // incrementamos el token. El `key` del BrandTypewriter está atado a este
+  // token, así que cada entrada a "/" remonta el componente y reinicia la
+  // animación de escritura. Si el usuario navega a "/contacto" y vuelve a
+  // "/", el token se incrementa otra vez y la animación vuelve a aparecer.
+  useEffect(() => {
+    if (location.pathname === '/' && !prefersReducedMotion()) {
+      completedRef.current = false;
+      setBrandIntroDone(false);
+      setHomeEntryToken((t) => t + 1);
+    }
+  }, [location.pathname]);
 
   const handleBrandComplete = useCallback(() => {
     if (completedRef.current) return;
@@ -61,7 +81,7 @@ export default function Header() {
       UNI<ShinyText text="CONSTRUCCIONES" className={styles.logoAccent} speed={2.5} color="#800020" shineColor="#A63A52" spread={120} delay={0.8} />
     </>
   ) : (
-    <BrandTypewriter onComplete={handleBrandComplete} />
+    <BrandTypewriter key={homeEntryToken} onComplete={handleBrandComplete} />
   );
 
   const brandMenuText = brandIntroDone ? (
@@ -69,7 +89,7 @@ export default function Header() {
       UNI<span className={styles.menuLogoAccent}>CONSTRUCCIONES</span>
     </>
   ) : (
-    <BrandTypewriter onComplete={handleBrandComplete} />
+    <BrandTypewriter key={homeEntryToken} onComplete={handleBrandComplete} />
   );
 
   return (

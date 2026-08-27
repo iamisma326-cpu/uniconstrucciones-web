@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type Key } from 'react';
 import './BrandTypewriter.css';
 
 const BRAND_TEXT = 'UNICONSTRUCCIONES';
@@ -12,6 +12,9 @@ interface BrandTypewriterProps {
   endHold?: number;
   /** Se invoca cuando la animación termina por completo. */
   onComplete?: () => void;
+  /** Reserved by React for list reconciliation. Accepted to allow parents
+   * to force a remount of the typewriter (e.g. on route changes). */
+  key?: Key;
 }
 
 /**

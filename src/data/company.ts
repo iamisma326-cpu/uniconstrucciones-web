@@ -90,6 +90,20 @@ export interface Project {
   area?: string;
   details: string[];
   role: string;
+  /**
+   * Término de búsqueda para Google Maps. Si se omite, se usa `${name} ${location}`.
+   * Puede ser una consulta textual o coordenadas exactas (ej: "-12.098,-77.036").
+   */
+  mapsQuery?: string;
+}
+
+/**
+ * URL universal de Google Maps: abre la búsqueda en web y en la app móvil.
+ * Documentación: https://developers.google.com/maps/documentation/urls
+ */
+export function getMapsUrl(project: Project): string {
+  const query = project.mapsQuery ?? `${project.name} ${project.location}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
 /**

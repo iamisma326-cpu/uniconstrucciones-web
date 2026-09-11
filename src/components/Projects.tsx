@@ -1,8 +1,8 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, GraduationCap, HeartPulse, Building2, Store, Layers, Ruler, ArrowRight } from 'lucide-react';
+import { MapPin, Navigation, GraduationCap, HeartPulse, Building2, Store, Layers, Ruler, ArrowRight } from 'lucide-react';
 import ScrollFloat from './animations/ScrollFloat';
-import { PROJECTS } from '../data/company';
+import { PROJECTS, getMapsUrl } from '../data/company';
 import styles from '../styles/Projects.module.css';
 
 const SECTOR_FILTERS = [
@@ -116,6 +116,16 @@ export default function Projects() {
 
                 <div className={styles.cardFooter}>
                   <span className={styles.roleChip}>{project.role}</span>
+                  <a
+                    href={getMapsUrl(project)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.mapsBtn}
+                    aria-label={`Ver ubicación de ${project.name} en Google Maps`}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <Navigation size={14} /> Ver ubicación
+                  </a>
                 </div>
               </motion.article>
             ))}

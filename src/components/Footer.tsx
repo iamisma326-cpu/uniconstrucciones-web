@@ -62,16 +62,6 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className={styles.servicesCol}>
-          <h4 className={styles.colTitle}>Servicios</h4>
-          <ul className={styles.linkList}>
-            <li><Link to="/servicios" className={styles.link}>Ejecución de Obras</Link></li>
-            <li><Link to="/servicios" className={styles.link}>Supervisión de Obras</Link></li>
-            <li><Link to="/servicios" className={styles.link}>Inspección Técnica de Obras</Link></li>
-            <li><Link to="/servicios" className={styles.link}>Gerencia de Proyectos</Link></li>
-          </ul>
-        </div>
-
       </div>
 
       <div className={styles.copyrightRow}>

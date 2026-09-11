@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { animate } from 'animejs';
+import { animate, utils } from 'animejs';
 import { ArrowRight, Award, ShieldCheck, Briefcase, ClipboardCheck, SearchCheck, HardHat, Cpu } from 'lucide-react';
 import { motion } from 'motion/react';
 import ScrollFloat from './animations/ScrollFloat';
@@ -20,32 +20,43 @@ const stats = [
 ];
 
 export default function HomePreview() {
-  // Valores animados de las estadísticas: cuentan desde 0 al entrar al inicio
+  // Valores animados de las estadísticas: cuentan desde 0 al entrar al inicio.
+  // NOTA: animejs v4 usa `onUpdate` (no `update`) y `modifier: utils.round()`
+  // (no `round:`). Ambos se validaron en runtime contra animejs 4.5.0.
   const [values, setValues] = useState<number[]>([0, 0, 0]);
-  const animatedRef = useRef(false);
+  const reducedMotionRef = useRef(false);
 
   useEffect(() => {
-    if (animatedRef.current) return;
-    animatedRef.current = true;
+    reducedMotionRef.current =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Respetar la preferencia de movimiento reducido: mostrar los valores finales
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (reducedMotionRef.current) {
       setValues(stats.map((s) => s.target));
       return;
     }
 
     const counters = { v0: 0, v1: 0, v2: 0 };
+    // Redondear aquí (y no solo vía modifier) garantiza enteros en cada frame
+    const sync = () =>
+      setValues([
+        Math.round(counters.v0),
+        Math.round(counters.v1),
+        Math.round(counters.v2),
+      ]);
+
     const animation = animate(counters, {
       v0: stats[0].target,
       v1: stats[1].target,
       v2: stats[2].target,
-      round: 1,
-      ease: 'easeOutExpo',
+      modifier: utils.round(1),
+      ease: 'outExpo',
       duration: 2200,
       delay: 350,
-      update: () => {
-        setValues([counters.v0, counters.v1, counters.v2]);
-      },
+      onUpdate: sync,
+      // Red de seguridad: garantiza el valor final aunque el último tick no dispare onUpdate
+      onComplete: () => setValues(stats.map((s) => s.target)),
     });
 
     return () => {

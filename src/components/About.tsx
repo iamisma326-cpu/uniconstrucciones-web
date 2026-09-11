@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { animate, stagger } from 'animejs';
+import { animate, stagger, utils } from 'animejs';
 import simpleParallax from 'simple-parallax-js/vanilla';
 import { Award, ShieldCheck, GraduationCap, Leaf } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -38,21 +38,28 @@ export default function About() {
           animatedRef.current = true;
 
           // Target values
+          // NOTA: animejs v4 usa `onUpdate` (no `update`) y `modifier: utils.round()`.
           const statsObj = { years: 0, sectors: 0, satisfaction: 0 };
+          const syncStats = () => {
+            // Redondear aquí garantiza enteros en cada frame
+            setStats({
+              years: Math.round(statsObj.years),
+              sectors: Math.round(statsObj.sectors),
+              satisfaction: Math.round(statsObj.satisfaction),
+            });
+          };
 
           animate(statsObj, {
             years: 15,
             sectors: 4,
             satisfaction: 100,
-            round: 1, // Round values to integers
-            ease: 'easeOutExpo',
+            modifier: utils.round(1), // Redondear a enteros (v4: modifier, no round)
+            ease: 'outExpo',
             duration: 2500,
-            update: () => {
-              setStats({
-                years: statsObj.years,
-                sectors: statsObj.sectors,
-                satisfaction: statsObj.satisfaction,
-              });
+            onUpdate: syncStats,
+            onComplete: () => {
+              // Red de seguridad: valores finales exactos aunque el último tick no dispare onUpdate
+              setStats({ years: 15, sectors: 4, satisfaction: 100 });
             },
           });
 

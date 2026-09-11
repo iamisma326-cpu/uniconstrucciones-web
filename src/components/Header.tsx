@@ -10,6 +10,7 @@ const menuItems = [
   { label: 'Inicio', ariaLabel: 'Ir al inicio', link: '/' },
   { label: 'Nosotros', ariaLabel: 'Conócenos', link: '/nosotros' },
   { label: 'Servicios', ariaLabel: 'Ver servicios', link: '/servicios' },
+  { label: 'Proyectos', ariaLabel: 'Ver nuestros proyectos', link: '/proyectos' },
   { label: 'Trabajo', ariaLabel: 'Ver nuestro trabajo', link: '/trabajo' },
   { label: 'Contacto', ariaLabel: 'Contactar', link: '/contacto' }
 ];
@@ -105,8 +106,9 @@ export default function Header() {
 
         <nav className={styles.nav} id="main-nav">
           <Link to="/" className={styles.navLink}>Inicio</Link>
-          <Link to="/nosotros" className={styles.navLink}>Sobre Nosotros</Link>
+          <Link to="/nosotros" className={styles.navLink}>Nosotros</Link>
           <Link to="/servicios" className={styles.navLink}>Servicios</Link>
+          <Link to="/proyectos" className={styles.navLink}>Proyectos</Link>
           <Link to="/trabajo" className={styles.navLink}>Trabajo</Link>
           <Link to="/contacto" className={styles.contactBtn}>
             <PhoneCall size={16} style={{ marginRight: '8px' }} /> Contactar

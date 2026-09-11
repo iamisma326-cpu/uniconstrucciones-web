@@ -1,35 +1,37 @@
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { GraduationCap, Landmark, Briefcase, ArrowRight } from 'lucide-react';
+import { GraduationCap, BadgeCheck, Briefcase, Award, ArrowRight } from 'lucide-react';
 import ScrollFloat from './animations/ScrollFloat';
+import { COMPANY } from '../data/company';
 import styles from '../styles/LeaderSection.module.css';
 
-// ⚠️ DATOS DEL LÍDER — reemplaza los placeholders cuando tengas la información real
 const LEADER = {
-  name: 'Jaime Vidal',
-  title: 'Gerente General · Ingeniero Civil',
-  handle: 'Ing. Civil',
-  university: 'Universidad Nacional Federico Villarreal(UNFV)',
-  years: '[X]',
+  name: COMPANY.leader.name,
+  title: `${COMPANY.leader.role} · ${COMPANY.leader.credential}`,
   photo: '/imgs/leader.webp'
 };
 
 const credentials = [
   {
-    icon: GraduationCap,
-    label: 'Formación',
-    value: 'Ingeniero Civil titulado'
+    icon: Award,
+    label: 'Certificación',
+    value: 'Project Management Professional (PMP) — PMI'
   },
   {
-    icon: Landmark,
-    label: 'Universidad',
-    value: LEADER.university
+    icon: BadgeCheck,
+    label: 'Credenciales CIP',
+    value: 'Inspector Municipal de Obras de Edificaciones y Habilitaciones Urbanas, CAT.4'
   },
   {
     icon: Briefcase,
     label: 'Experiencia',
-    value: `${LEADER.years}+ años liderando obras`
+    value: 'Más de 15 años en gerencia, supervisión y ejecución de obras'
+  },
+  {
+    icon: GraduationCap,
+    label: 'Formación',
+    value: 'Ingeniero Civil titulado y colegiado'
   }
 ];
 
@@ -66,7 +68,7 @@ export default function LeaderSection() {
             stagger={0.03}
             containerClassName={styles.title}
           >
-            Liderazgo con visión de ingeniería
+            Liderazgo certificado con visión de ingeniería
           </ScrollFloat>
           <p className={styles.subtitle}>
             Detrás de cada obra hay una cabeza que la piensa, la planifica y la responde: el gerente general de UNICONSTRUCCIONES.
@@ -84,7 +86,7 @@ export default function LeaderSection() {
             <div className={styles.leaderPhoto}>
               <img
                 src={LEADER.photo}
-                alt="Gerente General de Uniconstrucciones"
+                alt={`${LEADER.name}, ${LEADER.title} de Uniconstrucciones`}
                 className={styles.leaderImg}
                 loading="lazy"
               />
@@ -101,11 +103,13 @@ export default function LeaderSection() {
             <h3 className={styles.name}>{LEADER.name}</h3>
             <p className={styles.role}>{LEADER.title}</p>
             <p className={styles.bio}>
-              Nuestro gerente general es un ingeniero civil titulado, graduado de {LEADER.university},
-              con más de {LEADER.years} años de experiencia liderando proyectos de construcción en Lima y el Perú.
-              Su visión combina el rigor técnico con un liderazgo cercano: supervisa personalmente cada obra,
-              promueve una cultura de seguridad en todos los frentes y exige los más altos estándares de calidad
-              en cada entrega.
+              Nuestra organización nace del compromiso y la visión de un equipo de profesionales con una
+              sólida y reconocida trayectoria en el sector de la construcción y la gerencia de proyectos.
+              El Ing. Jaime F. Vidal Morales, ingeniero civil certificado como Project Management
+              Professional (PMP®) por el Project Management Institute (PMI), lidera cada obra supervisando
+              personalmente los frentes de trabajo y aplicando las mejores prácticas de la gestión integral
+              de proyectos: planificación, ejecución y control eficientes, con seriedad, responsabilidad,
+              calidad y compromiso con cada cliente.
             </p>
 
             <ul className={styles.creds}>

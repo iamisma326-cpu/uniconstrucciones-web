@@ -1,23 +1,32 @@
 import useSEO from '../hooks/useSEO';
 import About from '../components/About';
+import MissionVision from '../components/MissionVision';
 import LeaderSection from '../components/LeaderSection';
+import Certifications from '../components/Certifications';
 import Portfolio from '../components/Portfolio';
+import Clients from '../components/Clients';
 
 export default function AboutPage() {
   useSEO({
-    title: 'Nosotros | Uniconstrucciones — Ingeniería Civil en Lima',
-    description: 'Conoce a Uniconstrucciones: más de 15 años de experiencia en ingeniería civil,我们的.values de integridad, ética profesional y compromiso con la calidad.',
+    title: 'Nosotros | Uniconstrucciones — Ingeniería & Construcción en Lima',
+    description:
+      'Conoce a Uniconstrucciones: empresa peruana con más de 15 años de experiencia en gerencia, supervisión y ejecución de obras. Misión, visión, valores, certificaciones PMP y CIP Cat. 4.',
     ogTitle: 'Nosotros — Uniconstrucciones',
-    ogDescription: 'Sobre nosotros: empresa de ingeniería civil en Lima con más de 280 obras completadas y 98% de satisfacción.',
-    keywords: 'sobre nosotros, ingeniería civil Lima, empresa constructora Perú,我们的 historia',
-    canonical: 'https://uniconstrucciones.com/nosotros',
+    ogDescription:
+      'Equipo técnico altamente calificado, respaldado por certificaciones internacionales y credenciales profesionales: PMP (PMI) e inspector municipal CIP Cat. 4.',
+    keywords:
+      'sobre nosotros, uniconstrucciones, misión visión valores, certificación PMP Perú, inspector CIP, empresa constructora Lima',
+    canonical: 'https://uniconstrucciones.pe/nosotros',
   });
 
   return (
     <>
       <About />
+      <MissionVision />
       <LeaderSection />
+      <Certifications />
       <Portfolio />
+      <Clients />
     </>
   );
 }

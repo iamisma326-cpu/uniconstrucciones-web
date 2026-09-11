@@ -3,12 +3,12 @@ import Contact from '../components/Contact';
 
 export default function ContactPage() {
   useSEO({
-    title: 'Contacto | Uniconstrucciones — Consultas Técnico y Licitaciones',
-    description: 'Contáctanos para cotizaciones detalladas, revisiones de planos estructurales, estudios geotécnicos y consultorías. Av. de la Ingeniería 450, San Isidro, Lima.',
+    title: 'Contacto | Uniconstrucciones — Listos para Cualquier Consulta',
+    description: 'Contáctanos: +51 994 837 930 / +51 969 089 264 · uniconstrucciones.sac@gmail.com · Jr. Lima 859, urb. La Libertad, Lima. Asesoría técnica integral para tu proyecto.',
     ogTitle: 'Contacto — Uniconstrucciones',
-    ogDescription: 'Póngase en contacto con nuestra mesa de ingeniería. Cotizaciones y consultorías sin costo para proyectos corporativos.',
-    keywords: 'contacto ingeniería civil Lima, cotización obra, consulta técnica, licitaciones construcción',
-    canonical: 'https://uniconstrucciones.com/contacto',
+    ogDescription: 'Brindamos asesoría técnica integral adaptada a las características de cada proyecto. Coordinemos una reunión.',
+    keywords: 'contacto uniconstrucciones, cotización obra Lima, asesoría técnica construcción, contrata supervisor de obras Perú',
+    canonical: 'https://uniconstrucciones.pe/contacto',
   });
 
   return <Contact />;

@@ -4,12 +4,12 @@ import HomePreview from '../components/HomePreview';
 
 export default function Home() {
   useSEO({
-    title: 'Uniconstrucciones | Ingeniería Civil y Construcción en Lima, Perú',
-    description: 'Empresa líder de ingeniería civil y construcción en Lima, Perú. Más de 15 años diseñando y ejecutando obras con integridad, precisión y sostenibilidad.',
-    ogTitle: 'Uniconstrucciones — Construimos el futuro, cimentamos confianza',
-    ogDescription: 'Soluciones avanzadas de ingeniería civil e infraestructura que perduran. Diseño de estructuras, construcción residencial e infraestructura vial en Lima.',
-    keywords: 'construcción Lima, ingeniería civil Perú, empresa constructora, diseño de estructuras',
-    canonical: 'https://uniconstrucciones.com/',
+    title: 'Uniconstrucciones | Gerencia, Supervisión y Ejecución de Obras en Lima, Perú',
+    description: 'Empresa peruana con más de 15 años de experiencia en ingeniería y construcción. Gerencia, supervisión y ejecución de obras civiles en Lima y todo el Perú. Certificación PMP (PMI).',
+    ogTitle: 'Uniconstrucciones — Construimos confianza, gestionamos resultados',
+    ogDescription: 'Gerencia, supervisión y ejecución de obras civiles e infraestructura en Lima, Perú. Más de 15 años de experiencia.',
+    keywords: 'construcción Lima, ingeniería civil Perú, supervisión de obras, gerencia de proyectos, empresa constructora, ejecución de obras',
+    canonical: 'https://uniconstrucciones.pe/',
   });
 
   return (

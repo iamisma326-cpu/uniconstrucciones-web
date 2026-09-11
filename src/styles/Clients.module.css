@@ -1,0 +1,131 @@
+.clients {
+  background-color: var(--color-primary-dark);
+  background-image: linear-gradient(rgba(20, 20, 20, 0.94), rgba(74, 0, 18, 0.9)), url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.container {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.header {
+  max-width: 720px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background-color: rgba(128, 0, 32, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 50px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 500;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.7;
+}
+
+/* Sectores */
+.sectorsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 44px;
+}
+
+.sectorChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 50px;
+  background: rgba(243, 243, 243, 0.07);
+  border: 1px solid rgba(243, 243, 243, 0.16);
+  color: #F3F3F3;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.sectorChip:hover {
+  background: rgba(128, 0, 32, 0.55);
+  border-color: rgba(166, 58, 82, 0.6);
+  transform: translateY(-2px);
+}
+
+.sectorChip svg {
+  color: #A63A52;
+}
+
+/* Clientes */
+.clientsGrid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.clientItem {
+  background: rgba(243, 243, 243, 0.05);
+  border: 1px solid rgba(243, 243, 243, 0.1);
+  border-radius: 14px;
+  padding: 18px 20px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: rgba(243, 243, 243, 0.88);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  transition: all 0.25s ease;
+}
+
+.clientItem:hover {
+  background: rgba(128, 0, 32, 0.4);
+  border-color: rgba(166, 58, 82, 0.5);
+  transform: translateY(-3px);
+}
+
+/* Responsive styles — following the shared breakpoint system */
+@media (max-width: 1024px) {
+  .clientsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .clientsGrid {
+    grid-template-columns: 1fr;
+  }
+  .clientItem {
+    min-height: 56px;
+    padding: 14px 16px;
+  }
+}

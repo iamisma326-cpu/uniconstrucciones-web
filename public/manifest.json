@@ -1,7 +1,7 @@
 {
   "name": "Uniconstrucciones — Ingeniería Civil y Construcción",
   "short_name": "Uniconstrucciones",
-  "description": "Empresa líder de ingeniería civil y construcción en Lima, Perú. Soluciones avanzadas de infraestructura.",
+  "description": "Empresa peruana de ingeniería y construcción: gerencia, supervisión y ejecución de obras civiles en Lima, Perú.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
@@ -19,7 +19,7 @@
       "type": "image/webp"
     }
   ],
-  "categories": ["business", "education"],
+  "categories": ["business", "construction"],
   "lang": "es",
   "dir": "ltr"
 }

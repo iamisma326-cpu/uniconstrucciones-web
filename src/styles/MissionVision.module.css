@@ -1,0 +1,109 @@
+.missionVision {
+  background-color: var(--color-bg-light);
+  background-image: radial-gradient(rgba(128, 0, 32, 0.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.container {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.header {
+  max-width: 700px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background-color: var(--color-accent-light);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 50px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 500;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.card {
+  padding: 44px 40px;
+  text-align: left;
+}
+
+.iconWrap {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--border-radius-sm);
+  background-color: var(--color-accent-light);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.cardTitle {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-bottom: 14px;
+}
+
+.cardText {
+  font-size: 0.98rem;
+  color: var(--color-text-muted);
+  line-height: 1.75;
+}
+
+.claim {
+  margin-top: 48px;
+  text-align: center;
+  font-family: var(--font-title);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-style: italic;
+  color: var(--color-primary);
+}
+
+/* Responsive styles — following the shared breakpoint system */
+@media (max-width: 1024px) {
+  .grid {
+    gap: 24px;
+  }
+  .card {
+    padding: 34px 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .card {
+    padding: 30px 24px;
+  }
+}

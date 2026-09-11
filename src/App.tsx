@@ -8,6 +8,7 @@ import ScrollToTop from './components/ScrollToTop';
 const Home = lazy(() => import('./pages/Home'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const WorkPage = lazy(() => import('./pages/WorkPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 
@@ -41,6 +42,7 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/nosotros" element={<AboutPage />} />
               <Route path="/servicios" element={<ServicesPage />} />
+              <Route path="/proyectos" element={<ProjectsPage />} />
               <Route path="/trabajo" element={<WorkPage />} />
               <Route path="/contacto" element={<ContactPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />

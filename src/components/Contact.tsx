@@ -1,8 +1,9 @@
 import { useState, FormEvent, ChangeEvent } from 'react';
-import { Mail, Phone, MapPin, CheckCircle, Send, Clock } from 'lucide-react';
+import { Mail, Phone, MapPin, CheckCircle, Send, Clock, User } from 'lucide-react';
 import { motion } from 'motion/react';
 import ScrollFloat from './animations/ScrollFloat';
 import GlassCard from './GlassCard';
+import { COMPANY } from '../data/company';
 import styles from '../styles/Contact.module.css';
 
 interface FormState {
@@ -108,7 +109,7 @@ export default function Contact() {
     >
       <div className={styles.container}>
         <div className={styles.infoSection}>
-          <span className={styles.badge}>Contacto Técnico</span>
+          <span className={styles.badge}>Contacto</span>
           <ScrollFloat
             animationDuration={1}
             ease="back.inOut(2)"
@@ -117,30 +118,26 @@ export default function Contact() {
             stagger={0.03}
             containerClassName={styles.title}
           >
-            ¿Listo para cimentar su próximo gran proyecto?
+            Listos para cualquier consulta
           </ScrollFloat>
           <p className={styles.desc}>
-            Póngase en contacto con nuestra mesa de ingeniería. Realizamos cotizaciones detalladas, revisiones de planos estructurales, estudios geotécnicos y consultorías iniciales sin costo para proyectos corporativos.
+            Brindamos asesoría técnica integral, adaptada a las características comerciales, técnicas y
+            financieras de cada proyecto, proponiendo soluciones personalizadas y efectivas que optimicen
+            resultados. Escríbanos y coordinemos una reunión.
           </p>
 
           <div className={styles.detailsList}>
             <GlassCard variant="dark" className={styles.detailItem}>
               <div className={styles.iconWrapper}>
-                <MapPin size={20} />
-              </div>
-              <div>
-                <span className={styles.detailLabel}>Dirección Central</span>
-                <div className={styles.detailValue}>Av. de la Ingeniería 450, Edificio Civilis, Piso 8, San Isidro, Lima, Perú</div>
-              </div>
-            </GlassCard>
-
-            <GlassCard variant="dark" className={styles.detailItem}>
-              <div className={styles.iconWrapper}>
                 <Phone size={20} />
               </div>
               <div>
-                <span className={styles.detailLabel}>Línea Directa de Obras</span>
-                <div className={styles.detailValue}>+51 1 700-1200 / +51 987 654 321</div>
+                <span className={styles.detailLabel}>Teléfonos</span>
+                {COMPANY.phones.map((phone) => (
+                  <div className={styles.detailValue} key={phone.tel}>
+                    <a href={`tel:${phone.tel}`}>{phone.number}</a>
+                  </div>
+                ))}
               </div>
             </GlassCard>
 
@@ -149,8 +146,24 @@ export default function Contact() {
                 <Mail size={20} />
               </div>
               <div>
-                <span className={styles.detailLabel}>Consultas Técnicas y Licitaciones</span>
-                <div className={styles.detailValue}>proyectos@civilis-ingenieria.com</div>
+                <span className={styles.detailLabel}>Correos de Contacto</span>
+                {COMPANY.emails.map((email) => (
+                  <div className={styles.detailValue} key={email.address}>
+                    <a href={`mailto:${email.address}`}>{email.address}</a>
+                  </div>
+                ))}
+              </div>
+            </GlassCard>
+
+            <GlassCard variant="dark" className={styles.detailItem}>
+              <div className={styles.iconWrapper}>
+                <MapPin size={20} />
+              </div>
+              <div>
+                <span className={styles.detailLabel}>Oficina</span>
+                <div className={styles.detailValue}>
+                  {COMPANY.address.value}, {COMPANY.address.city}
+                </div>
               </div>
             </GlassCard>
 
@@ -160,7 +173,20 @@ export default function Contact() {
               </div>
               <div>
                 <span className={styles.detailLabel}>Horario de Atención</span>
-                <div className={styles.detailValue}>Lunes a Viernes: 8:00 AM - 6:00 PM (Sábados: 9:00 AM - 1:00 PM)</div>
+                <div className={styles.detailValue}>Lunes a Viernes: 8:00 AM - 6:00 PM · Sábados: 9:00 AM - 1:00 PM</div>
+              </div>
+            </GlassCard>
+
+            <GlassCard variant="dark" className={styles.detailItem}>
+              <div className={styles.iconWrapper}>
+                <User size={20} />
+              </div>
+              <div>
+                <span className={styles.detailLabel}>Contactos Comerciales</span>
+                <div className={styles.detailValue}>
+                  {COMPANY.leader.shortName} ({COMPANY.leader.credential}) — {COMPANY.leader.role}
+                </div>
+                <div className={styles.detailValue}>{COMPANY.leader.secondContact}</div>
               </div>
             </GlassCard>
           </div>
@@ -171,7 +197,7 @@ export default function Contact() {
           {isSuccess && (
             <div className={styles.successMessage} id="form-success-alert">
               <CheckCircle size={20} />
-              <span>¡Mensaje enviado con éxito! Un ingeniero de licitaciones se pondrá en contacto en menos de 24 horas hábiles.</span>
+              <span>¡Mensaje enviado con éxito! Nuestro equipo se pondrá en contacto a la brevedad.</span>
             </div>
           )}
 
@@ -191,12 +217,12 @@ export default function Contact() {
           </div>
 
           <div className={styles.formGroup}>
-            <label className={styles.label} htmlFor="email">Correo Electrónico Corporativo *</label>
+            <label className={styles.label} htmlFor="email">Correo Electrónico *</label>
             <input
               type="email"
               id="email"
               name="email"
-              placeholder="Ej: c.mendoza@constructora.com"
+              placeholder="Ej: c.mendoza@empresa.com"
               value={form.email}
               onChange={handleChange}
               className={styles.input}
@@ -206,7 +232,7 @@ export default function Contact() {
           </div>
 
           <div className={styles.formGroup}>
-            <label className={styles.label} htmlFor="phone">Teléfono de Contacto (con código de país) *</label>
+            <label className={styles.label} htmlFor="phone">Teléfono de Contacto *</label>
             <input
               type="tel"
               id="phone"
@@ -225,7 +251,7 @@ export default function Contact() {
             <textarea
               id="message"
               name="message"
-              placeholder="Describa el alcance de la obra, requerimientos estructurales primarios, área estimada, ubicación geográfica o plazos..."
+              placeholder="Describa el alcance de la obra, requerimientos técnicos, área estimada, ubicación o plazos..."
               value={form.message}
               onChange={handleChange}
               className={styles.textarea}
@@ -237,7 +263,7 @@ export default function Contact() {
           <button type="submit" className={styles.submitBtn} disabled={isSubmitting}>
             {isSubmitting ? 'Enviando...' : (
               <>
-                <Send size={18} /> Enviar Consulta Técnica
+                <Send size={18} /> Enviar Consulta
               </>
             )}
           </button>

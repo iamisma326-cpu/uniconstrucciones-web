@@ -1,49 +1,46 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { animate, stagger } from 'animejs';
-import { Ruler, Building, Landmark, Compass, ArrowRight } from 'lucide-react';
+import {
+  Briefcase, ClipboardCheck, SearchCheck, HardHat, ArrowRight, DraftingCompass,
+  Building2, Zap, Droplets, Calculator, FileText, FileCheck, Truck, BadgeCheck, Check
+} from 'lucide-react';
 import { motion } from 'motion/react';
 import ScrollFloat from './animations/ScrollFloat';
 import GlassCard from './GlassCard';
+import { MAIN_SERVICES, SPECIALIZED_SERVICES } from '../data/company';
 import styles from '../styles/Services.module.css';
 
 interface ServiceItem {
   icon: React.ReactNode;
   title: string;
   description: string;
+  bullets: string[];
   link: string;
 }
 
+const SERVICE_ICONS = [HardHat, ClipboardCheck, SearchCheck, Briefcase];
+
+const SPECIALIZED_ICONS = [
+  DraftingCompass, Building2, Zap, Droplets,        // planos arquitectónicos, estructurales, eléctricos, sanitarios
+  ClipboardCheck, BadgeCheck, HardHat, Briefcase,   // supervisión, inspectores, ejecución, gestión
+  Calculator, FileText, FileCheck, Truck,           // metrados, reforzamiento, trámites, demoliciones
+  SearchCheck                                       // peritajes
+];
+
 export default function Services() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const specializedRef = useRef<HTMLDivElement>(null);
   const animatedRef = useRef(false);
+  const specializedAnimatedRef = useRef(false);
 
-  const servicesData: ServiceItem[] = [
-    {
-      icon: <Ruler size={28} />,
-      title: "Diseño de Estructuras",
-      description: "Cálculos estructurales de alta precisión adaptados a la zona de alta sismicidad de Lima y todo el Perú, bajo el Reglamento Nacional de Edificaciones (RNE).",
-      link: "/contacto"
-    },
-    {
-      icon: <Building size={28} />,
-      title: "Construcción Residencial",
-      description: "Edificación residencial de alta gama y complejos multifamiliares en los principales distritos de Lima Metropolitana, gestionados bajo metodologías Lean Construction.",
-      link: "/contacto"
-    },
-    {
-      icon: <Landmark size={28} />,
-      title: "Infraestructura Vial",
-      description: "Ingeniería, pavimentación y diseño geométrico de vías urbanas en Lima y carreteras a nivel nacional con alta durabilidad y adaptabilidad climática.",
-      link: "/contacto"
-    },
-    {
-      icon: <Compass size={28} />,
-      title: "Proyectos Sostenibles",
-      description: "Consultoría y construcción eco-eficiente con certificación LEED para proyectos sostenibles en Lima, optimizando recursos hídricos y materiales de bajo impacto.",
-      link: "/contacto"
-    }
-  ];
+  const servicesData: ServiceItem[] = MAIN_SERVICES.map((service, index) => ({
+    icon: <ServiceIcon icon={SERVICE_ICONS[index % SERVICE_ICONS.length]} />,
+    title: service.title,
+    description: service.description,
+    bullets: service.bullets,
+    link: '/contacto'
+  }));
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -72,6 +69,31 @@ export default function Services() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        if (entry.isIntersecting && !specializedAnimatedRef.current) {
+          specializedAnimatedRef.current = true;
+          animate(`.${styles.specItem}`, {
+            opacity: [0, 1],
+            translateY: [18, 0],
+            delay: stagger(50),
+            duration: 600,
+            ease: 'easeOutQuad',
+          });
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (specializedRef.current) {
+      observer.observe(specializedRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <motion.section 
       className={`section-padding ${styles.services}`} 
@@ -82,7 +104,7 @@ export default function Services() {
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className={styles.header}>
-        <span className={styles.badge}>Servicios de Ingeniería</span>
+        <span className={styles.badge}>Servicios de Ingeniería & Construcción</span>
         <ScrollFloat
           animationDuration={1}
           ease="back.inOut(2)"
@@ -91,10 +113,10 @@ export default function Services() {
           stagger={0.03}
           containerClassName={styles.title}
         >
-          Soluciones integrales de infraestructura en Lima y todo el Perú
+          Gerencia, supervisión y ejecución de obras civiles
         </ScrollFloat>
         <p className={styles.subtitle}>
-          Combinamos conocimientos técnicos especializados adaptados a las normativas peruanas y tecnología de vanguardia para responder a los desafíos de diseño y edificación de Lima Metropolitana.
+          El valor diferencial es la calidad, la experiencia y la optimización de recursos en sus proyectos: servicios integrales adaptados a las características comerciales, técnicas y financieras de cada proyecto.
         </p>
       </div>
 
@@ -107,12 +129,44 @@ export default function Services() {
             <div className={styles.cardAccentLine} style={{ backgroundColor: index % 2 === 0 ? 'var(--color-primary-light)' : 'rgba(255, 255, 255, 0.65)' }}></div>
             <h3 className={styles.cardTitle}>{service.title}</h3>
             <p className={styles.cardDesc}>{service.description}</p>
+            <ul className={styles.cardBullets}>
+              {service.bullets.map((bullet, bulletIdx) => (
+                <li key={bulletIdx}>
+                  <Check size={15} /> {bullet}
+                </li>
+              ))}
+            </ul>
             <Link to={service.link} className={styles.cardLink}>
-              Saber más <ArrowRight size={16} />
+              Solicitar servicio <ArrowRight size={16} />
             </Link>
           </GlassCard>
         ))}
       </div>
+
+      {/* Servicios especializados complementarios */}
+      <div className={styles.specialized} ref={specializedRef}>
+        <h3 className={styles.specializedTitle}>Servicios Especializados</h3>
+        <p className={styles.specializedSubtitle}>
+          Complementamos nuestra oferta con servicios técnicos especializados para cada etapa de su proyecto.
+        </p>
+        <div className={styles.specializedGrid}>
+          {SPECIALIZED_SERVICES.map((service, index) => {
+            const Icon = SPECIALIZED_ICONS[index % SPECIALIZED_ICONS.length];
+            return (
+              <div className={styles.specItem} key={service.label}>
+                <span className={styles.specIcon}>
+                  <Icon size={18} />
+                </span>
+                <span className={styles.specLabel}>{service.label}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </motion.section>
   );
+}
+
+function ServiceIcon({ icon: Icon }: { icon: typeof HardHat }) {
+  return <Icon size={28} />;
 }

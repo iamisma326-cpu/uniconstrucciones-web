@@ -140,6 +140,96 @@
   transform: translateX(4px);
 }
 
+.cardBullets {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: grid;
+  gap: 8px;
+}
+
+.cardBullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.5;
+}
+
+.cardBullets svg {
+  color: var(--color-primary-light);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Servicios especializados complementarios */
+.specialized {
+  max-width: 1100px;
+  margin: 24px auto 0;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.specializedTitle {
+  font-family: var(--font-title);
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-weight: 500;
+  color: #FFFFFF;
+  margin-bottom: 10px;
+}
+
+.specializedSubtitle {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 32px;
+}
+
+.specializedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  text-align: left;
+}
+
+.specItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(243, 243, 243, 0.05);
+  border: 1px solid rgba(243, 243, 243, 0.1);
+  border-radius: 12px;
+  padding: 14px 16px;
+  opacity: 0; /* Animated on scroll via Anime.js */
+  transition: all 0.25s ease;
+}
+
+.specItem:hover {
+  background: rgba(128, 0, 32, 0.4);
+  border-color: rgba(166, 58, 82, 0.5);
+  transform: translateY(-2px);
+}
+
+.specIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(128, 0, 32, 0.45);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.specLabel {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(243, 243, 243, 0.9);
+  line-height: 1.35;
+}
+
 /* Responsive styles — following the shared breakpoint system */
 @media (max-width: 1200px) {
   .grid {
@@ -147,6 +237,9 @@
   }
   .header {
     margin-bottom: 44px;
+  }
+  .specializedGrid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -170,6 +263,10 @@
   }
   .card:nth-child(even) {
     margin-top: 0;
+  }
+  .specializedGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }
 

@@ -9,7 +9,7 @@ export default function WorkPage() {
     ogTitle: 'Nuestro Trabajo — Uniconstrucciones',
     ogDescription: 'Así trabajamos en cada obra: dedicación, seguridad y precisión en cada proyecto.',
     keywords: 'obras construcción Lima, galería trabajos, ingeniería civil Perú',
-    canonical: 'https://uniconstrucciones.com/trabajo',
+    canonical: 'https://uniconstrucciones.pe/trabajo',
   });
 
   return (

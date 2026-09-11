@@ -89,11 +89,11 @@ export default function Hero() {
       <div className={styles.container} ref={containerRef}>
         <div className={styles.content}>
           <div className={styles.badge} ref={badgeRef}>
-            <ShieldCheck size={16} /> Solidez y Excelencia Certificada
+            <ShieldCheck size={16} /> +15 años de experiencia · Certificación PMP® (PMI)
           </div>
           <h1 className={styles.title}>
             <SplitText
-              text={'Construimos el\u00A0'}
+              text={'Construimos '}
               tag="span"
               splitType="chars"
               delay={30}
@@ -106,7 +106,7 @@ export default function Hero() {
               textAlign="inherit"
             />
             <SplitText
-              text="futuro,"
+              text="confianza,"
               tag="span"
               splitType="chars"
               delay={30}
@@ -121,7 +121,7 @@ export default function Hero() {
             />
             {' '}
             <SplitText
-              text={'cimentamos\u00A0'}
+              text={'gestionamos '}
               tag="span"
               splitType="chars"
               delay={30}
@@ -134,7 +134,7 @@ export default function Hero() {
               textAlign="inherit"
             />
             <SplitText
-              text="confianza."
+              text="resultados."
               tag="span"
               splitType="chars"
               delay={30}
@@ -149,14 +149,14 @@ export default function Hero() {
             />
           </h1>
           <p className={styles.subtitle} ref={subtitleRef}>
-            Ofrecemos soluciones avanzadas de ingeniería civil e infraestructura que perduran a lo largo de las generaciones, impulsando el progreso de manera sostenible, eficiente y segura.
+            Somos una empresa peruana con más de 15 años de trayectoria en Ingeniería y Construcción, especializada en gerencia, supervisión y ejecución de obras civiles: garantizamos calidad, cumplimiento de plazos y seguridad en cada proyecto.
           </p>
           <div className={styles.actions} ref={actionsRef}>
-            <Link to="/nosotros#valores" className={styles.btnPrimary}>
-              Nuestros Valores <ArrowRight size={18} />
+            <Link to="/servicios" className={styles.btnPrimary}>
+              Nuestros Servicios <ArrowRight size={18} />
             </Link>
-            <Link to="/nosotros" className={styles.btnSecondary}>
-              Nuestra Historia
+            <Link to="/proyectos" className={styles.btnSecondary}>
+              Proyectos Destacados
             </Link>
           </div>
         </div>

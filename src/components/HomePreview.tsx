@@ -1,20 +1,20 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, ShieldCheck, Ruler, Building, Landmark, Compass, Cpu, Leaf } from 'lucide-react';
+import { ArrowRight, Award, ShieldCheck, Briefcase, ClipboardCheck, SearchCheck, HardHat, Cpu } from 'lucide-react';
 import { motion } from 'motion/react';
 import ScrollFloat from './animations/ScrollFloat';
 import styles from '../styles/HomePreview.module.css';
 
 const previewServices = [
-  { icon: <Ruler size={24} />, title: 'Diseño Estructural' },
-  { icon: <Building size={24} />, title: 'Construcción Residencial' },
-  { icon: <Landmark size={24} />, title: 'Infraestructura Vial' },
-  { icon: <Compass size={24} />, title: 'Proyectos Sostenibles' }
+  { icon: <Briefcase size={24} />, title: 'Gerencia de Proyectos' },
+  { icon: <ClipboardCheck size={24} />, title: 'Supervisión de Obras' },
+  { icon: <SearchCheck size={24} />, title: 'Inspección Técnica de Obras' },
+  { icon: <HardHat size={24} />, title: 'Ejecución de Obras' }
 ];
 
 const stats = [
-  { value: '15+', label: 'Años de Historia' },
-  { value: '280+', label: 'Obras Completadas' },
-  { value: '98%', label: 'Índice de Confianza' }
+  { value: '15+', label: 'Años de Experiencia' },
+  { value: '4', label: 'Líneas de Servicio' },
+  { value: '100%', label: 'Compromiso con la Calidad' }
 ];
 
 export default function HomePreview() {
@@ -25,7 +25,7 @@ export default function HomePreview() {
         <div className={styles.aboutRow}>
           <div className={styles.aboutText}>
             <span className={styles.badge}>
-              <ShieldCheck size={14} /> Sobre Nosotros
+              <ShieldCheck size={14} /> ¿Quiénes Somos?
             </span>
             <ScrollFloat
               animationDuration={1}
@@ -35,15 +35,16 @@ export default function HomePreview() {
               stagger={0.03}
               containerClassName={styles.title}
             >
-              Ingeniería civil que cimenta confianza
+              Ingeniería y construcción que genera valor y confianza
             </ScrollFloat>
             <p className={styles.desc}>
-              Con más de una década liderando proyectos de ingeniería civil en Lima y todo el Perú, combinamos
-              tecnología BIM, prácticas sostenibles e ingeniería estructural robusta para asegurar la durabilidad
-              y funcionalidad de cada obra.
+              Somos una empresa peruana dedicada a brindar soluciones integrales para el desarrollo
+              eficiente y seguro de proyectos. Nuestro equipo técnico, altamente calificado y con amplia
+              experiencia, se especializa en gerencia de proyectos, supervisión e inspección técnica de
+              obras y ejecución de obras de infraestructura e inmobiliarias.
             </p>
             <Link to="/nosotros" className={styles.textLink}>
-              Conoce nuestra historia <ArrowRight size={16} />
+              Conócenos <ArrowRight size={16} />
             </Link>
           </div>
 
@@ -56,7 +57,7 @@ export default function HomePreview() {
             ))}
             <div className={styles.statBadge}>
               <Award size={20} />
-              <span>Comprometidos con la calidad, la seguridad y el cumplimiento en cada obra</span>
+              <span>Certificación internacional PMP® (PMI) e inspectores municipales de obras acreditados por el CIP</span>
             </div>
           </div>
         </div>
@@ -66,7 +67,7 @@ export default function HomePreview() {
           <span className={styles.badge}>
             <Cpu size={14} /> Nuestros Servicios
           </span>
-          <h3 className={styles.servicesTitle}>Soluciones integrales de infraestructura</h3>
+          <h3 className={styles.servicesTitle}>Gerencia, supervisión y ejecución de obras</h3>
         </div>
 
         <div className={styles.servicesGrid}>
@@ -88,15 +89,15 @@ export default function HomePreview() {
         {/* CTA */}
         <div className={styles.ctaRow}>
           <div className={styles.ctaText}>
-            <Leaf size={22} />
+            <ShieldCheck size={22} />
             <div>
-              <h4 className={styles.ctaTitle}>¿Listo para cimentar su próximo proyecto?</h4>
-              <p className={styles.ctaDesc}>Cotizaciones detalladas y consultoría inicial sin costo.</p>
+              <h4 className={styles.ctaTitle}>¿Listo para impulsar su próximo proyecto?</h4>
+              <p className={styles.ctaDesc}>Asesoría técnica integral adaptada a su proyecto. Estamos listos para cualquier consulta.</p>
             </div>
           </div>
           <div className={styles.ctaActions}>
-            <Link to="/servicios" className={styles.btnGhost}>
-              Ver Servicios <ArrowRight size={18} />
+            <Link to="/proyectos" className={styles.btnGhost}>
+              Ver Proyectos <ArrowRight size={18} />
             </Link>
             <Link to="/contacto" className={styles.btnPrimary}>
               Contactar Ahora <ArrowRight size={18} />

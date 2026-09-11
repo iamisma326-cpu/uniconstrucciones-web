@@ -18,14 +18,12 @@ export default function Footer() {
             </span>
           </div>
           <p className={styles.desc}>
-            Empresa peruana especializada en gerencia, supervisión y ejecución de obras civiles. {COMPANY.claim}
+            Gerencia, supervisión y ejecución de obras civiles. {COMPANY.claim}
           </p>
           <ul className={styles.contactList}>
             <li>
               <Phone size={15} />
               <a href={`tel:${COMPANY.phones[0].tel}`}>{COMPANY.phones[0].number}</a>
-              <span aria-hidden="true">/</span>
-              <a href={`tel:${COMPANY.phones[1].tel}`}>{COMPANY.phones[1].number}</a>
             </li>
             <li>
               <Mail size={15} />
@@ -67,22 +65,10 @@ export default function Footer() {
         <div className={styles.servicesCol}>
           <h4 className={styles.colTitle}>Servicios</h4>
           <ul className={styles.linkList}>
-            <li><Link to="/servicios" className={styles.link}>Ejecución de Obras Civiles e Infraestructura</Link></li>
+            <li><Link to="/servicios" className={styles.link}>Ejecución de Obras</Link></li>
             <li><Link to="/servicios" className={styles.link}>Supervisión de Obras</Link></li>
             <li><Link to="/servicios" className={styles.link}>Inspección Técnica de Obras</Link></li>
             <li><Link to="/servicios" className={styles.link}>Gerencia de Proyectos</Link></li>
-            <li><Link to="/servicios" className={styles.link}>Metrados, Valorizaciones y Costos</Link></li>
-            <li><Link to="/servicios" className={styles.link}>Peritaje de Ingeniería Civil</Link></li>
-          </ul>
-        </div>
-
-        <div className={styles.sectorsCol}>
-          <h4 className={styles.colTitle}>Sectores</h4>
-          <ul className={styles.linkList}>
-            <li><Link to="/proyectos" className={styles.link}>Educación</Link></li>
-            <li><Link to="/proyectos" className={styles.link}>Salud</Link></li>
-            <li><Link to="/proyectos" className={styles.link}>Residencial</Link></li>
-            <li><Link to="/proyectos" className={styles.link}>Retail</Link></li>
           </ul>
         </div>
 

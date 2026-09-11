@@ -11,8 +11,8 @@
   width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.6fr 0.9fr 1.3fr 0.8fr;
-  grid-template-areas: "brand nav services sectors";
+  grid-template-columns: 1.6fr 0.9fr 1.3fr;
+  grid-template-areas: "brand nav services";
   gap: 40px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding-bottom: 50px;
@@ -32,10 +32,6 @@
 
 .servicesCol {
   grid-area: services;
-}
-
-.sectorsCol {
-  grid-area: sectors;
 }
 
 /* Datos de contacto en la columna de marca */
@@ -173,7 +169,7 @@
   }
   .container {
     grid-template-columns: repeat(2, 1fr);
-    grid-template-areas: "brand brand" "nav services" "sectors sectors";
+    grid-template-areas: "brand brand" "nav services";
     gap: 32px;
   }
 }
@@ -181,7 +177,7 @@
 @media (max-width: 768px) {
   .container {
     grid-template-columns: 1fr;
-    grid-template-areas: "brand" "nav" "services" "sectors";
+    grid-template-areas: "brand" "nav" "services";
     gap: 30px;
   }
   .copyrightRow {

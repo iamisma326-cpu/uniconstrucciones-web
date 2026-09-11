@@ -92,8 +92,14 @@ export default function Hero() {
             <ShieldCheck size={16} /> +15 años de experiencia · Certificación PMP® (PMI)
           </div>
           <h1 className={styles.title}>
+            {/*
+              Cada palabra va en su propio SplitText (span inline-block, forzado
+              dentro de SplitText) y se separan con spans de espacio normal:
+              los espacios dentro de un inline-block se colapsan, así que
+              pegarlos al texto ('Construimos ') no renderiza ningún espacio.
+            */}
             <SplitText
-              text={'Construimos '}
+              text="Construimos"
               tag="span"
               splitType="chars"
               delay={30}
@@ -105,6 +111,7 @@ export default function Hero() {
               rootMargin="-100px"
               textAlign="inherit"
             />
+            {' '}
             <SplitText
               text="confianza,"
               tag="span"
@@ -121,7 +128,7 @@ export default function Hero() {
             />
             {' '}
             <SplitText
-              text={'gestionamos '}
+              text="gestionamos"
               tag="span"
               splitType="chars"
               delay={30}
@@ -133,6 +140,7 @@ export default function Hero() {
               rootMargin="-100px"
               textAlign="inherit"
             />
+            {' '}
             <SplitText
               text="resultados."
               tag="span"
